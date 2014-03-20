@@ -1,1 +1,14 @@
-Welcome to the proofpeer-proofscript wiki!
+Introduction
+============
+
+This repository defines and implements *ProofScript*. 
+The ultimate goal of ProofScript is to be all of the following:
+* a language for writing down mathematical formalisations, similar to Isabelle/Isar,
+* a (purely?) functional programming language, 
+* a language for writing down technical documentation, papers, essays, and blogs, similar to Markdown or Latex, but also including functionality akin to javadoc.
+* an interactive experience, combining the best properties of REPLs, math sheets like featured in Mathematica, and two-sided editing like in the blogging software Ghost or the markdown editor Dillinger.
+
+Contents
+======== 
+
+* The [[Logical Kernel|LogicalKernel]]

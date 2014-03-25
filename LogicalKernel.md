@@ -16,7 +16,7 @@ divided up among the following classes/traits:
 * `Context`
 * `Kernel` 
 
-Most of these have correspondening constructs in other HOL kernels; we assume a familiarity with such HOL kernels in the following.
+Most of these have corresponding constructs in other HOL kernels; we assume a familiarity with such HOL kernels in the following.
 
 `Type`
 ------

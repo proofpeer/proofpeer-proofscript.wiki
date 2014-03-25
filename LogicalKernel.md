@@ -49,7 +49,7 @@ Our Scala definition for the `Term` datatype is:
 As usual, we have *constants* (`PolyConst` and `Const`), *variables* (`Var`), *combinations* or applications (`Comb`),
 and *abstractions* (`Abs`). 
 
-Unlike types, terms have meaning only relative to a `Context`. Via `context.typeOfTerm(t)` it can be determined if a term is well-formed and which type it has. Note the following:
+Unlike types, terms have meaning only relative to a `Context`. Via `context.typeOfTerm(t)` it can be determined if a term `t` is well-formed and which type it has. Note the following:
 
 * Well-formedness really is the same as well-typedness.
 * The type of a `Const` is not encoded in the term itself, but rests with the context. This is possible because there  are no type variables, and constants represented via `Const` are monomorphic and have only a single specific type.
@@ -66,5 +66,15 @@ There are two types of names: `Name` and `IndexedName`:
 
 `Theorem`
 ---------
+A `Theorem` is a proposition that has been established as true in a certain context:
 
+	sealed trait Theorem {
+  		def context : Context
+  		def proposition : Term
+	}
 
+Unlike types and terms, theorems cannot be created directly. Theorems can only be created indirectly via a context, and 
+
+	thm.context.typeOfTerm(thm.proposition) == Some(Prop)
+
+will always hold for any theorem `thm`.

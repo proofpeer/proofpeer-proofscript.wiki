@@ -78,3 +78,75 @@ Unlike types and terms, theorems cannot be created directly. Theorems can only b
 	thm.context.typeOfTerm(thm.proposition) == Some(Prop)
 
 will always hold for any theorem `thm`.
+
+`Context`
+---------
+The `Context` type is not found in other HOL-based kernels. It is inspired 
+by [Isabelle's contexts](https://link.springer.com/chapter/10.1007%2F978-3-540-85110-3_31). At the same time, it takes over both the job of the `Sequent` data structure usually used in other HOL kernels to represent theorems, and the job of other auxiliary data structures which represent the state of the kernel of other HOL systems like mappings from constants to their types.
+
+The `Context` trait is the largest interface in the kernel, and therefore we present it in a piecemeal fashion. First, every context belongs to a `Kernel` object, and
+every context lives in a certain *namespace*, which descends from other parent namespaces:
+
+	trait Context {
+  		def kernel : Kernel
+  		def namespace : String
+  		def parentNamespaces : Set[String]
+    
+As already mentioned, contexts know which constants have been introduced and what their type is. Terms are well-formed / well-typed only relative to a context:
+
+  		def typeOfConst(const_name : Name) : Option[Type] 
+  		def typeOfTerm(term : Term) : Option[Type]
+
+There are four primitive ways of creating a new context from an existing one:
+
+  		def introduce(const_name : Name, ty : Type) : Context
+  		def assume(thm_name : Name, assumption : Term) : Theorem
+  		def define(const_name : Name, thm_name : Name, tm : Term) : Theorem
+  		def choose(const_name : Name, thm_name : Name, thm : Theorem) : Theorem
+   
+Note that while `assume`, `define`, and `choose` return all theorems instead of contexts, the newly created context can be obtained from the returned theorems.
+
+The primitives `introduce`, `assume`, `define` correspond to Isabelle/Isar's primitives `fix`, `assume` and `def`, respectively. The primitive `choose` expects a theorem
+that has the shape of a series of universal quantifications followed by an existential quantification and introduces a skolemized constant for which the theorem (with the existential quantification eliminated) holds. The `choose` primitive is as powerful as the Hilbert choice operator found in other HOL systems.
+   
+It is possible to store associate theorems with names, and to look them up:   
+
+  		def lookupTheorem(thm_name : Name) : Option[Theorem]
+  		def storeTheorem(thm_name : Name, thm : Theorem) : Context
+    
+There are the usual logical inference rules:  
+  
+  		def reflexive(a : Term) : Theorem
+  		def beta(a : Term) : Theorem 
+  		def eta(a : Term) : Theorem
+  		def transitive(p : Theorem, q : Theorem) : Theorem
+  		def comb(p : Theorem, q : Theorem) : Theorem
+  		def modusponens(p : Theorem, q : Theorem) : Theorem 
+  		def abs(p : Theorem) : Theorem
+  		def equiv(p : Theorem, q : Theorem) : Theorem
+  		def instantiate(p : Theorem, insts : List[Option[Term]]) : Theorem
+
+All of the inference rules expect and produce theorems within the current context. In order to transfer theorems betweens contexts, the `lift` method is used:
+
+		def lift(thm : Theorem, preserve_structure : Boolean) : Theorem
+	}
+    
+This transfers `thm` into a theorem of the given context. Note that the shape of the theorem propositon may change due to the transfer, adding hypotheses and quantifications in the process. If `preserve_structure` is `false`, then the resulting theorem will be in [*prenex normal form*](http://en.wikipedia.org/wiki/Prenex_normal_form) (given the input theorem also was).
+
+`Kernel`
+--------
+Most of the functionality of the ProofPeer logical kernel lies with the `Context` trait. The `Kernel` trait itself therefore just manages namespaces:
+
+	trait Kernel {
+  		def completedNamespaces : Set[String]
+  		def contextOfNamespace(namespace : String) : Option[Context]
+  		def createNewNamespace(namespace : String, parents : Set[String]) : Context
+  		def completeNamespace(context : Context) : Context 
+	}
+    
+Implementation
+--------------
+To obtain an actual `Kernel` object, you use `Kernel.createDefaultKernel()`. The returned kernel implementation is currently not thread-safe. If that turns out to be desirable, it can be easily done, as apart from the `Kernel` object itself the implementations of `Type`, `Term` and `Context` are all immutable. 
+
+
+

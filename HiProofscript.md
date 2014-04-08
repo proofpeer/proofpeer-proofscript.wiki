@@ -17,6 +17,6 @@ Hiproofs in ProofScript
 * planned: user-definable contexts (`induct`, `cases`, ...)
 * hiproofs and contexts seem to be closely related
 * various possible ways to exploit this relationship:
-  * for visualisation
+  * for proofscript visualisation
   * for proof object generation by automated tools
   * ... ? 

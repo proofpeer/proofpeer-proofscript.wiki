@@ -8,9 +8,13 @@ Why Hiproofs?
   * more efficient proof object handling by automated tools
 
 Hiproofs in ProofScript
-* most low-level hierarchical structure in ProofScript: Contexts
-* Contexts contain information about constants, theorems, syntax
-* Contexts (usually) have a parent context
-* Built-in contexts: `assume`, `introduce`, ...
-* Planned: user-definable contexts
-*  
+* most low-level hierarchical structure in ProofScript: contexts
+* contexts contain information about constants, theorems, syntax
+* contexts (usually) have a parent context
+* built-in contexts: `assume`, `introduce`, ...
+* planned: user-definable contexts (`induct`, `cases`, ...)
+* hiproofs and contexts seem to be closely related
+* various possible ways to exploit this relationship:
+  * for visualisation
+  * for proof object generation by automated tools
+  * ... ? 

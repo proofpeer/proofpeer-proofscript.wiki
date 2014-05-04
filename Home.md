@@ -11,5 +11,5 @@ The ultimate goal of ProofScript is to be all of the following:
 Contents
 ======== 
 
-* [[The logical kernel|LogicalKernel]]
+* [[The logical kernel|The Logical Kernel]]
 * [[Preliminary thoughts about Hiproofs and Proofscript|HiProofscript]]

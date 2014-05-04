@@ -24,3 +24,10 @@ And here is the Scala definition for `Preterm`:
       }
       case class PTmComb(f : Preterm, x : Preterm, higherorder : Option[Boolean], typeOf : Pretype) extends Preterm
     }
+
+Unlike `Term`s, `Preterm`s can have type annotations via the `PTmTyping` constructor. The `PTmName` constructor is used to refer to both constants and bound variables, where the name resolution works as follows:
+* a qualified name, i.e. a name with a namespace, refers to a constant in the context with the exact same name
+* an unqualified name refers to either the innermost bound variable with the same name, or, if no such bound variable exists, to a constant (with a possibly qualified name) in the context. 
+
+Apart from typing annotations and a more relaxed name resolution, the biggest difference between `Preterm`s and `Term`s is that `Preterm` combinations, represented via the `PTmComb` constructor, can correspond to either meta-function application (`higherorder` is `Some(true)` then) or to set-function application (`higherorder` is `Some(false)`) then. It is also possible that it is not specified which kind of application is meant (`higherorder` is `None`) then.  
+ 

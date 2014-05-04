@@ -1,6 +1,3 @@
-Hiproofs and Proofscript
-========================
-
 Why Hiproofs?
 ------------- 
 * hiproof = proof + compatible hierarchical structure

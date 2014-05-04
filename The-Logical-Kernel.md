@@ -1,5 +1,3 @@
-The Logical Kernel
-==================
 
 In the tradition of other LCF-style systems like HOL4, HOL-light and Isabelle, ProofPeer has a logical kernel which rests on simply-typed higher-order logic.
 

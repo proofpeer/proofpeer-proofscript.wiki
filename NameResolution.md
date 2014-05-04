@@ -4,7 +4,7 @@ There are two types of names in the logical kernel: `Name` and `IndexedName`:
 *  `IndexedName` is just a string, together with an optional index. Indexing names is useful for renaming bound variables. It is also useful because contexts cannot introduce names that have been already introduced earlier; in such a case an index can be chosen that makes the name unique.
 *  `Name` is an `IndexedName` together with an optional *namespace*. In general we adopt the convention that names without a namespace are only locally visible, i.e. cannot be accessed from outside the namespace they appear in. 
 
-Note that an `IndexedName` is case-sensitive, while a namespace is not.
+Note that an `IndexedName` is case-sensitive, while a namespace is not (_this is yet to be implemented!!_).
 
 ## Resolving a `Name` relative to a context
 

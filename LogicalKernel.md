@@ -53,7 +53,7 @@ Unlike types, terms have meaning only relative to a `Context`. Via `context.type
 
 * Well-formedness really is the same as well-typedness.
 * The type of a `Const` is not encoded in the term itself, but rests with the context. This is possible because there  are no type variables, and constants represented via `Const` are monomorphic and have only a single specific type.
-* There are four polymorphic constants: *equality*, *implication*, *universal quantification* and 
+* There are three polymorphic constants: *equality*, *universal quantification* and 
   *existential quantification*. These are represented via `PolyConst`, and therefore `PolyConst` also encodes type information. 
   For  example, the term `PolyConst(Kernel.equals, Universe)` represents equality between sets and has type 
   `Fun(Universe, Fun(Universe, Prop))` in all contexts.

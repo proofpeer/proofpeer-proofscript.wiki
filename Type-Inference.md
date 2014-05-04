@@ -11,7 +11,7 @@ Here is the Scala definition for `Pretype`:
       case class PTyVar(n : Integer) extends Pretype 
     }
 
-The difference between `Pretype` and `Type` is that `Pretype` has two additional constructors, `PTyAny` and `PTyVar(n)` which represent type variables. Let us call a type *ground* if it contains no occurrences of `PTyAny` or `PTyVar(n)`. Let us further call type B an instance of type A if we can obtain B from A by replacing occurrences of `PTyAny` or `PTyVar(n)` in A simultaneously with arbitrary types, subject only to the condition that if `n` = `m`, we have to replace `PTyVar(n)` and `PTyVar(m)` with the same type. 
+The difference between `Pretype` and `Type` is that `Pretype` has two additional constructors, `PTyAny` and `PTyVar(n)` which represent type variables. Let us call a type *ground* if it contains no occurrences of `PTyAny` or `PTyVar(n)`. Let us further call type B an instance of type A if we can obtain B from A by replacing occurrences of `PTyAny` and `PTyVar(n)` in A simultaneously with arbitrary types, subject only to the condition that if `n` = `m`, we have to replace `PTyVar(n)` and `PTyVar(m)` with the same type. 
 
 And here is the Scala definition for `Preterm`:
 

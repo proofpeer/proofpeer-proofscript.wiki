@@ -12,4 +12,4 @@ Contents
 ======== 
 
 * [[The logical kernel|The Logical Kernel]]
-* [[Preliminary thoughts about Hiproofs and Proofscript|HiProofscript]]
+* [[Preliminary thoughts about Hiproofs and Proofscript|Hiproofs and Proofscript]]

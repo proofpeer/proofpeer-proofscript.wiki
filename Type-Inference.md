@@ -21,6 +21,4 @@ And here is the Scala definition for `Preterm`:
         def typeOf = Pretype.PTyFun(ty, body_ty)
       }
       case class PTmComb(f : Preterm, x : Preterm, higherorder : Option[Boolean], typeOf : Pretype) extends Preterm
-      case class PTmError(reason : String) extends Preterm {
-        def typeOf = Pretype.PTyAny
-      }
+    }

@@ -2,10 +2,10 @@ The syntax module transforms a string into `Preterm`s and `Pretype`s which are t
 
 Here are the Scala definitions for `Preterm`s and `Pretype`:
 
-  sealed trait Pretype
-  object Pretype {
-    case object PTyUniverse extends Pretype
-    case object PTyProp extends Pretype
-    case class PTyFun(domain : Pretype, range : Pretype) extends Pretype
-    case object PTyAny extends Pretype
-    case class PTyVar(n : Integer) extends Pretype // type variables are only used during type inference
+    sealed trait Pretype
+    object Pretype {
+      case object PTyUniverse extends Pretype
+      case object PTyProp extends Pretype
+      case class PTyFun(domain : Pretype, range : Pretype) extends Pretype
+      case object PTyAny extends Pretype
+      case class PTyVar(n : Integer) extends Pretype // type variables are only used during type inference

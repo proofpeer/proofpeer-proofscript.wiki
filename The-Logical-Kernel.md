@@ -1,4 +1,3 @@
-
 In the tradition of other LCF-style systems like HOL4, HOL-light and Isabelle, ProofPeer has a logical kernel which rests on simply-typed higher-order logic.
 
 Under the assumption that this kernel is bug-free, it guarantees that only sound logical conclusions can be made, because every logical reasoning step needs to pass through the kernel. 
@@ -108,7 +107,7 @@ Note that while `assume`, `define`, and `choose` return all theorems instead of 
 The primitives `introduce`, `assume`, `define` correspond to Isabelle/Isar's primitives `fix`, `assume` and `def`, respectively. The primitive `choose` expects a theorem
 that has the shape of a series of universal quantifications followed by an existential quantification and introduces a skolemized constant for which the theorem (with the existential quantification eliminated) holds. The `choose` primitive is as powerful as the Hilbert choice operator found in other HOL systems.
    
-It is possible to store associate theorems with names, and to look them up:   
+It is possible to associate theorems with names, and to look them up:   
 
   		def lookupTheorem(thm_name : Name) : Option[Theorem]
   		def storeTheorem(thm_name : Name, thm : Theorem) : Context

@@ -1,4 +1,12 @@
+`Introduction`
+--------------
+
 The syntax module transforms a string into `Preterm`s and `Pretype`s which are then transformed via type inference into `Term`s and `Type`s (see [[The Logical Kernel]] for details on `Term` and `Type`).
+
+The type inference algorithm is based on the usual Hindley-Milner type inference algorithm, but there is one complication: the syntax does not distinguish between meta-function application and set-function application. 
+
+`Preterm` and `Pretype`
+----------------------- 
 
 Here is the Scala definition for `Pretype`:
 

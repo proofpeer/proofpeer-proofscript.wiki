@@ -8,7 +8,7 @@ Under the assumption that this kernel is bug-free, it guarantees that only sound
 The implementation of the ProofPeer logical kernel can be found in the package [`proofpeer.proofscript.logic`](https://github.com/proofpeer/proofpeer-proofscript/tree/master/src/main/scala/proofpeer/proofscript/logic). 
 
 The functionality of the kernel is described in `Kernel.scala`. This functionality is
-divided up among the following classes/traits:
+divided up among the following main classes/traits:
 
 * `Type`
 * `Term`

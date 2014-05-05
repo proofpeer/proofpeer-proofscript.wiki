@@ -5,7 +5,7 @@ The syntax module transforms a string into `Preterm`s and `Pretype`s which are t
 
 The type inference algorithm is based on the usual Hindley-Milner type inference algorithm, but there are complications: 
 
-1. The syntax does not distinguish between meta-function application and set-function application.
+1. Our syntax does not distinguish between meta-function application and set-function application.
 2. For us type inference must result in ground terms, i.e. terms containing no type variables. But Hindley-Milner type inference will compute the most general *polymorphic* typing. 
 
 For example, the term `∀ x. ∀ y. x y = y` can be typed in infinitely many ways:

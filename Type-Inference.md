@@ -94,17 +94,17 @@ Here `cantBeUniv` and `cantBeFun` are defined as follows:
     def cantBeUniv(ty : Pretype) : Boolean = {
       ty match {
         case PTyProp => true
-  	case PTyFun(_,_) => true
-  	case _ => false
+        case PTyFun(_,_) => true
+        case _ => false
       }
     }
 
     def cantBeFun(ty : Pretype) : Boolean = {
-  	ty match {
-  		case Pretype.PTyUniverse => true
-  		case Pretype.PTyProp => true
-  		case _ => false
-  	}
+      ty match {
+        case PTyUniverse => true
+        case PTyProp => true
+        case _ => false
+      }
     }
 
 Let H(t) be the preterm resulting from making all such possible replacements in the preterm t. 

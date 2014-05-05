@@ -3,11 +3,24 @@ Introduction
 
 The syntax module transforms a string into `Preterm`s and `Pretype`s which are then transformed via type inference into `Term`s and `Type`s (see [[The Logical Kernel]] for details on `Term` and `Type`).
 
-The type inference algorithm is based on the usual Hindley-Milner type inference algorithm, but there is one complication: the syntax does not distinguish between meta-function application and set-function application. 
+The type inference algorithm is based on the usual Hindley-Milner type inference algorithm, but there are complications: 
+1. The syntax does not distinguish between meta-function application and set-function application.
+2. For us type inference must result in ground terms, i.e. terms containing no type variables. But Hindley-Milner type inference will compute the most general *polymorphic* typing. 
 
-For example, the term `∀ x. ∀ y. x y = y` can have many different interpretations. `∀ x : 𝒰. ∀ y : 𝒰. (x y) = y`. 
+For example, the term `∀ x. ∀ y. x y = y` can be typed in infinitely many ways:
+* `x` could be a set-function, leading to the typing `x : 𝒰` and `y : 𝒰`.
+* If this is higher-order function application instead, then infinitely many typings are possible:
+  * `x : 𝒫 → 𝒫` and `y : 𝒫`
+  * `x : 𝒰 → 𝒰` and `y : 𝒰`
+  * `x : (𝒰 → 𝒰) → (𝒰 → 𝒰)` and `y : (𝒰 → 𝒰)`
+  * `x : (𝒫 → 𝒫) → (𝒫 → 𝒫)` and `y : (𝒫 → 𝒫)`
+  * `x : (𝒫 → 𝒰) → (𝒫 → 𝒰)` and `y : (𝒫 → 𝒰)`
+  * `x : (𝒰 → 𝒫) → (𝒰 → 𝒫)` and `y : (𝒰 → 𝒫)`
+  * ...
+  All of these could be summarized via the polymorphic typing `x : α → β` and `y : α`.
+  
+  
 
-`∀ x : 𝒫 → 𝒫. ∀ y : 𝒫. (x y) = y`
 
 `Preterm` and `Pretype`
 ----------------------- 

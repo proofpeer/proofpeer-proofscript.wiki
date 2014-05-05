@@ -87,6 +87,7 @@ The system is computed recursively over the structure of t in a standard fashion
 We call a preterm t well-typed iff all of the equations in the system computed for t are syntactically true.
 
 G(t) has the following properties:
+
 1. If s is well-typed and an instance of t, then G(t) does not fail and s is also an instance of G(t).
 2. G(t) is a well-typed instance of t if G(t) does not fail.
 3. G(G(t)) = G(t) if G(t) does not fail.

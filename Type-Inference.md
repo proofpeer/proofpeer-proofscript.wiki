@@ -3,7 +3,7 @@ Introduction
 
 The syntax module transforms a string into `Preterm`s and `Pretype`s which are then transformed via type inference into `Term`s and `Type`s (see [[The Logical Kernel]] for details on `Term` and `Type`).
 
-The type inference algorithm is based on the usual Hindley-Milner type inference algorithm, but there are complications: 
+Our type inference algorithm is based on the usual Hindley-Milner type inference algorithm, but there are complications: 
 
 1. Our syntax does not distinguish between meta-function application and set-function application.
 2. For us type inference must result in ground terms, i.e. terms containing no type variables. But Hindley-Milner type inference will compute the most general *polymorphic* typing. 
@@ -23,7 +23,9 @@ For example, the expression `∀ x. ∀ y. x y = y` can be typed in infinitely m
 
   All of these typings could be summarized via the polymorphic typing `x : α → α` and `y : α`.
   
-  
+Our type inference algorithm has the following properties, which (as will become apparent) uniquely determine it:
+1. The algorithm will yield a typing if there is a typing at all.
+2. Preference is given to the type `𝒰` over all other types. 
 
 
 `Preterm` and `Pretype`

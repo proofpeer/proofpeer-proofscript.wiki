@@ -70,6 +70,8 @@ We say that a preterm t is ground if all pretypes occurring in it are ground. We
 * by replacing occurrences of `PTyAny` and `PTyVar(n)` in t simultaneously with arbitrary types, subject only to the condition that if `n` = `m`, we have to replace `PTyVar(n)` and `PTyVar(m)` with the same type, 
 * and by optionally replacing occurrences of `PTmComb(f, x, None, ty)` in t either by `PTmComb(f, x, Some(true), ty)` or by `PTmComb(f, x, Some(false), ty)`.
 
+We define N(t) to be the number of occurrences of `PTmComb(_, _, None, _)` in the preterm t. In particular, when s is an instance of t, then N(s) <= N(t).
+
 G(t): Compute Type Equalities
 ---------------------------------
 For a preterm t to be well-typed, we can compute a system of type-equalities, which we can then solve for a most general polymorphic typing (for how to compute such a solution, see [[Term Rewriting and All That|http://ebooks.cambridge.org/ebook.jsf?bid=CBO9781139172752]], section 4.5: Syntactic Unification). When such a typing exists, let G(t) be the preterm resulting from applying this typing to t, otherwise we say that G(t) has failed. 
@@ -86,7 +88,9 @@ We call a preterm t well-typed iff all of the equations in the system computed f
 
 G(t) has the following properties:
 1. If s is well-typed and an instance of t, then G(t) does not fail and s is also an instance of G(t).
-2. This implies G(G(t)) = G(t) if G(t) does not fail.
+2. G(t) is a well-typed instance of t if G(t) does not fail.
+3. G(G(t)) = G(t) if G(t) does not fail.
+4. N(G(t)) = N(t) if G(t) does not fail.
 
 H(t): Compute `higherorder`
 -----------------------------
@@ -119,8 +123,12 @@ Here `cantBeUniv` and `cantBeFun` are defined as follows:
 
 Let H(t) be the preterm resulting from making all such possible replacements in the preterm t. It has the following properties:
 
-1. If t has only ground types then H(t) will have no occurrences of `PTmComb(_, _, None, _)` in it, i.e. then there will be no function application ambiguities in H(t).
-2. 
+1. If s is well-typed and an instance of t, then s is also an instance of H(t).
+2. H(t) is an instance of t. 
+3. If t is well-typed, then so is H(t).
+3. G(G(t)) = G(t) if G(t) does not fail.
+4. N(G(t)) = N(t) if G(t) does not fail.
+
 
 The Algorithm TypeInfer(t)
 --------------------------

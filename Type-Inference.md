@@ -24,6 +24,7 @@ For example, the expression `∀ x. ∀ y. x y = y` can be typed in infinitely m
   All of these typings could be summarized via the polymorphic typing `x : α → α` and `y : α`.
   
 Our type inference algorithm has the following properties, which (as will become apparent) uniquely determine it:
+
 1. The algorithm will yield a typing if there is a typing at all.
 2. Preference is given to the type `𝒰` over all other types. 
 

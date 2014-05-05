@@ -68,5 +68,5 @@ Apart from typing annotations and a more relaxed name resolution, the biggest di
 
 Computing Type Equalities
 -------------------------
-For a preterm `t` to be well-typed, we can compute a system of type-equalities, which we can then solve for a most general polymorphic typing. When such a typing exists, let G(`t`) be the preterm resulting from applying this typing to `t`.
+For a preterm `t` to be well-typed, we can compute a system of type-equalities, which we can then solve for a most general polymorphic typing (see [[Term Rewriting and All That|http://ebooks.cambridge.org/ebook.jsf?bid=CBO9781139172752]], section 4.5: Syntactic Unification). When such a typing exists, let G(`t`) be the preterm resulting from applying this typing to `t`.
  

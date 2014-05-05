@@ -5,7 +5,9 @@ The syntax module transforms a string into `Preterm`s and `Pretype`s which are t
 
 The type inference algorithm is based on the usual Hindley-Milner type inference algorithm, but there is one complication: the syntax does not distinguish between meta-function application and set-function application. 
 
-For example, the term `∀ x. ∀ y. x y = y` can have many different interpretations. `∀ x : 𝒰. ∀ y : 𝒰. (x y) = y`.
+For example, the term `∀ x. ∀ y. x y = y` can have many different interpretations. `∀ x : 𝒰. ∀ y : 𝒰. (x y) = y`. 
+
+`∀ x : 𝒫 → 𝒫. ∀ y : 𝒫. (x y) = y`
 
 `Preterm` and `Pretype`
 ----------------------- 

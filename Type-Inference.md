@@ -68,5 +68,8 @@ Apart from typing annotations and a more relaxed name resolution, the biggest di
 
 Computing Type Equalities
 -------------------------
-For a preterm `t` to be well-typed, we can compute a system of type-equalities, which we can then solve for a most general polymorphic typing (see [[Term Rewriting and All That|http://ebooks.cambridge.org/ebook.jsf?bid=CBO9781139172752]], section 4.5: Syntactic Unification). When such a typing exists, let G(`t`) be the preterm resulting from applying this typing to `t`.
- 
+For a preterm `t` to be well-typed, we can compute a system of type-equalities, which we can then solve for a most general polymorphic typing (for how to compute such a solution, see [[Term Rewriting and All That|http://ebooks.cambridge.org/ebook.jsf?bid=CBO9781139172752]], section 4.5: Syntactic Unification). When such a typing exists, let G(`t`) be the preterm resulting from applying this typing to `t`. 
+
+The system is computed recursively over the structure of `t` in a standard fashion. The `PTmComb` case yields different equations depending on the `higherorder` flag:
+* `PTmComb(f, x, Some(true), ty)`: the equation `f.typeOf` = `PTyFun(x.typeOf, ty)` is added.  
+* `PTmComb(f, x, Some(false), ty)`: the equations `f.typeOf` = `PTyUniverse`, `x.typeOf` = `PTyUniverse` and `ty.typeOf` = `PTyUniverse` are added. 

@@ -147,10 +147,12 @@ This algorithm terminates after at most N(t) iterations. This follows from the f
 
 TypeInfer(t) has the following properties:
 
-1. If there is a well-typed s which is an instance of t, then TypeInfer(t) is a well-typed instance of t.
+1. If there is a well-typed instance s of t, then TypeInfer(t) is a well-typed instance of t.
 2. TypeInfer(t) is ground if TypeInfer(t) does not fail.
 3. N(TypeInfer(t)) = 0 if TypeInfer(t) does not fail.
 4. Let's assume that s is well-typed, ground, an instance of t, and N(s) = 0. Then s can be obtained from TypeInfer(t) by replacing some occurrences of `PTyUniverse` in TypeInfer(t) with other ground types.
+
+Let's prove these properties. Properties 2 and 3 are immediate. Next, it is easy to see that if there is a well-typed instance s of t, then q will be a well-typed instance of t and s will be an instance of q. This already proves 4. To prove 1, we need to prove that U(q) is a well-typed instance of q. 
 
 
  

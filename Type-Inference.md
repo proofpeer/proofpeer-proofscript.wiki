@@ -111,8 +111,8 @@ Let H(t) be the preterm resulting from making all such possible replacements in 
 
 The Algorithm
 -------------
-Let U(t) be the result of replacing all type variables in the preterm t by `PTyUniverse`, and let     
-Infer(t) = G(H(t)).    
+Let U(t) be the result of replacing all type variables in the preterm t by `PTyUniverse`.    
+Let Infer(t) = G(H(t)).    
 We can now describe the type inference algorithm T(t) for a given preterm t. We assume that if any application of Infer fails, then T fails as well.
 
     p := Infer(result from replacing all occurrences of PTyAny in t by fresh PTyVars)

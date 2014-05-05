@@ -66,6 +66,10 @@ The `PTmName` constructor is used to refer to both constants and bound variables
 
 Apart from typing annotations and a more relaxed name resolution, the biggest difference between `Preterm`s and `Term`s is that `Preterm` combinations, represented via the `PTmComb` constructor, can correspond to either meta-function application (`higherorder` is `Some(true)` then) or to set-function application (`higherorder` is `Some(false)` then). It is also possible that it is not specified which kind of application is meant (`higherorder` is `None` then).  
 
+We say that a preterm t is ground if all pretypes occurring in it are ground. We say that a preterm s is an instance of a preterm t if we can obtain s from t 
+* by replacing occurrences of `PTyAny` and `PTyVar(n)` in t simultaneously with arbitrary types, subject only to the condition that if `n` = `m`, we have to replace `PTyVar(n)` and `PTyVar(m)` with the same type, 
+* and by optionally replacing occurrences of `PTmComb(f, x, None, ty)` in t either by `PTmComb(f, x, Some(true), ty)` or by `PTmComb(f, x, Some(false), ty)`.
+
 G(t): Compute Type Equalities
 ---------------------------------
 For a preterm t to be well-typed, we can compute a system of type-equalities, which we can then solve for a most general polymorphic typing (for how to compute such a solution, see [[Term Rewriting and All That|http://ebooks.cambridge.org/ebook.jsf?bid=CBO9781139172752]], section 4.5: Syntactic Unification). When such a typing exists, let G(t) be the preterm resulting from applying this typing to t, otherwise we say that G(t) has failed. 
@@ -77,6 +81,12 @@ The system is computed recursively over the structure of t in a standard fashion
   The equations `f.typeOf` = `PTyUniverse`, `x.typeOf` = `PTyUniverse` and `ty` = `PTyUniverse` are added to the equations resulting from `f` and `x`.
 * `PTmComb(f, x, None, ty)`:     
   No equations are added to the equations resulting from `f` and `x`. 
+
+We call a preterm t well-typed iff all of the equations in the system computed for t are syntactically true.
+
+G(t) has the following properties:
+1. If s is well-typed and an instance of t, then G(t) does not fail and s is also an instance of G(t).
+2. This implies G(G(t)) = G(t) if G(t) does not fail.
 
 H(t): Compute `higherorder`
 -----------------------------
@@ -107,7 +117,10 @@ Here `cantBeUniv` and `cantBeFun` are defined as follows:
       }
     }
 
-Let H(t) be the preterm resulting from making all such possible replacements in the preterm t.   
+Let H(t) be the preterm resulting from making all such possible replacements in the preterm t. It has the following properties:
+
+1. If t has only ground types then H(t) will have no occurrences of `PTmComb(_, _, None, _)` in it, i.e. then there will be no function application ambiguities in H(t).
+2. 
 
 The Algorithm TypeInfer(t)
 --------------------------
@@ -120,7 +133,11 @@ We can now describe the type inference algorithm TypeInfer(t) for a given preter
     }
     H(U(p))
 
-This algorithm obviously terminates after at most N iterations, where N is the number of occurrences of `PTmComb(_, _, None, _)` in t. Also note that TypeInfer(t) will have no occurrences of `PTmComb(_, _, None, _)` in it, so the algorithm resolves all function application disambiguities.
+This algorithm terminates after at most N(t) iterations, where N(t) is the number of occurrences of `PTmComb(_, _, None, _)` in t. This follows from the fact that if N(G(H(p)) <= N(p) then N(H(p)) <= N(p) which implies H(p) = p.
+
+If the algorithm fails, then the only reason it can fail is because some application of G failed. Because both G and H preserve well-typed
+
+Also note that TypeInfer(t) will have no occurrences of `PTmComb(_, _, None, _)` in it, so the algorithm resolves all function application disambiguities.
 
 All properties of the algorithm follow easily from the fact that G(TypeInfer(t)) = TypeInfer(t). Let us prove this fact.
 

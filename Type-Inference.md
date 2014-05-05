@@ -11,7 +11,7 @@ The type inference algorithm is based on the usual Hindley-Milner type inference
 For example, the term `∀ x. ∀ y. x y = y` can be typed in infinitely many ways:
 
 * `x` could be a set-function, leading to the typing `x : 𝒰` and `y : 𝒰`.
-* If this is higher-order function application instead, then infinitely many typings are possible:
+* If `x` is a meta-function instead, then infinitely many typings are possible:
 
   * `x : 𝒫 → 𝒫` and `y : 𝒫`
   * `x : 𝒰 → 𝒰` and `y : 𝒰`

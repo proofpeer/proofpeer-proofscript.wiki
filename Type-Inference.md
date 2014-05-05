@@ -81,8 +81,15 @@ The system is computed recursively over the structure of t in a standard fashion
 H(t): Compute `higherorder`
 -----------------------------
 
-Under certain conditions we can replace an occurrence of `PTmComb(f, x, None, ty)` in a preterm t
-with `PTmComb(f, x, Some(`h`), ty)`, where `h` is either `true` or `false`. 
+In certain cases we can replace an occurrence of `PTmComb(f, x, None, ty)` in a preterm
+with `PTmComb(f, x, Some(h), ty)`, where `h` is either `true` or `false`:
+
+* `cantBeUniv(f.typeOf)` or `cantBeUniv(x.typeOf)` or `cantBeUniv(ty)`:    
+  In this case `higherorder` will be set to `Some(true)`.
+* `cantBeFun(f.typeOf)`:     
+  In this case `higherorder` will be set to `Some(false)`. 
+
+Let H(t) be the preterm resulting from making all such possible replacements in the preterm t. 
 
 
 The Algorithm

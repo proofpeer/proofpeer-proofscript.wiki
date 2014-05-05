@@ -89,9 +89,35 @@ with `PTmComb(f, x, Some(h), ty)`, where `h` is either `true` or `false`:
 * `cantBeFun(f.typeOf)`:     
   In this case `higherorder` will be set to `Some(false)`. 
 
+Here `cantBeUniv` and `cantBeFun` are defined as follows:
+
+    def cantBeUniv(ty : Pretype) : Boolean = {
+      ty match {
+        case PTyProp => true
+  	case PTyFun(_,_) => true
+  	case _ => false
+      }
+    }
+
+    def cantBeFun(ty : Pretype) : Boolean = {
+  	ty match {
+  		case Pretype.PTyUniverse => true
+  		case Pretype.PTyProp => true
+  		case _ => false
+  	}
+    }
+
 Let H(t) be the preterm resulting from making all such possible replacements in the preterm t. 
 
 
 The Algorithm
 -------------
-We can now describe the type inference algorithm.
+Let U(t) be the result of replacing all type variables in the preterm t by `PTyUniverse`.
+We can now describe the type inference algorithm T(t) for a given preterm t:
+
+1. p := result from replacing any occurrences of `PTyAny` in t by fresh`PTyVar`s. 
+2. q := H(G(p)), if calculation of q fails, the algorithm fails as well
+3. if p = q then the algorithm yields U(p)
+4. p := q
+5. goto 2
+ 

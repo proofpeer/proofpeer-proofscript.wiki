@@ -120,7 +120,7 @@ We can now describe the type inference algorithm T(t) for a given preterm t. We 
     }
     U(p)
 
-This algorithm obviously terminates after at most N steps, where N is the number of occurrences of `PTmComb(_, _, None,_)` in t. The properties of the algorithm follow by showing that it is equivalent to the algorithm which results from changing the last line from `U(p)` to `G(H(U(p)))`:
+This algorithm obviously terminates after at most N iterations, where N is the number of occurrences of `PTmComb(_, _, None,_)` in t. The properties of the algorithm follow by showing that it is equivalent to the algorithm which results from changing the last line from `U(p)` to `G(H(U(p)))`:
 
 Let's assume that those two algorithms differ. 
 

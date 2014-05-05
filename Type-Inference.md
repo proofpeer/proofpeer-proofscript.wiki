@@ -68,7 +68,7 @@ Apart from typing annotations and a more relaxed name resolution, the biggest di
 
 G(t): Compute Type Equalities
 ---------------------------------
-For a preterm t to be well-typed, we can compute a system of type-equalities, which we can then solve for a most general polymorphic typing (for how to compute such a solution, see [[Term Rewriting and All That|http://ebooks.cambridge.org/ebook.jsf?bid=CBO9781139172752]], section 4.5: Syntactic Unification). When such a typing exists, let G(t) be the preterm resulting from applying this typing to t. 
+For a preterm t to be well-typed, we can compute a system of type-equalities, which we can then solve for a most general polymorphic typing (for how to compute such a solution, see [[Term Rewriting and All That|http://ebooks.cambridge.org/ebook.jsf?bid=CBO9781139172752]], section 4.5: Syntactic Unification). When such a typing exists, let G(t) be the preterm resulting from applying this typing to t, otherwise we say that G(t) has failed. 
 
 The system is computed recursively over the structure of t in a standard fashion. The `PTmComb` case yields different equations depending on the `higherorder` flag:
 * `PTmComb(f, x, Some(true), ty)`:     
@@ -84,10 +84,10 @@ H(t): Compute `higherorder`
 In certain cases we can replace an occurrence of `PTmComb(f, x, None, ty)` in a preterm
 with `PTmComb(f, x, Some(h), ty)`, where `h` is either `true` or `false`:
 
-* `cantBeUniv(f.typeOf)` or `cantBeUniv(x.typeOf)` or `cantBeUniv(ty)`:    
-  In this case `higherorder` will be set to `Some(true)`.
-* `cantBeFun(f.typeOf)`:     
-  In this case `higherorder` will be set to `Some(false)`. 
+1. First we check if `cantBeUniv(f.typeOf)` or `cantBeUniv(x.typeOf)` or `cantBeUniv(ty)`:    
+   In this case `higherorder` will be set to `Some(true)`.
+2. Otherwise we check if `cantBeFun(f.typeOf)`:     
+   In this case `higherorder` will be set to `Some(false)`. 
 
 Here `cantBeUniv` and `cantBeFun` are defined as follows:
 
@@ -107,23 +107,21 @@ Here `cantBeUniv` and `cantBeFun` are defined as follows:
       }
     }
 
-Let H(t) be the preterm resulting from making all such possible replacements in the preterm t. 
+Let H(t) be the preterm resulting from making all such possible replacements in the preterm t.   
 
-The Algorithm
--------------
-Let U(t) be the result of replacing all type variables in the preterm t by `PTyUniverse`.    
-Let Infer(t) = G(H(t)).    
-We can now describe the type inference algorithm T(t) for a given preterm t. We assume that if any application of Infer fails, then T fails as well.
+The Algorithm TypeInfer(t)
+--------------------------
+Let U(t) be the result of replacing all type variables in the preterm t by `PTyUniverse`.         
+We can now describe the type inference algorithm TypeInfer(t) for a given preterm t. We assume that if any application of G fails, then TypeInfer fails as well.
 
-    p := Infer(result from replacing all occurrences of PTyAny in t by fresh PTyVars)
-    while(Infer(p) != p) {
-      p := Infer(p)
+    p := G(H(result from replacing all occurrences of PTyAny in t by fresh PTyVars))
+    while(H(p) != p) {
+      p := G(H(p))
     }
-    U(p)
+    H(U(p))
 
-This algorithm obviously terminates after at most N iterations, where N is the number of occurrences of `PTmComb(_, _, None, _)` in t. The properties of the algorithm follow by showing that it is equivalent to the algorithm which results from changing the last line from `U(p)` to `Infer(U(p))`:
+This algorithm obviously terminates after at most N iterations, where N is the number of occurrences of `PTmComb(_, _, None, _)` in t. Also note that TypeInfer(t) will have no occurrences of `PTmComb(_, _, None, _)` in it, because U(p) contains only ground types, and for these we can easily disambiguate between set-functions and meta-functions.
 
-Let's assume that those two algorithms differ. 
 
  
  

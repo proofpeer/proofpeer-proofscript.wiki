@@ -150,10 +150,13 @@ TypeInfer(t) has the following properties:
 1. If there is a well-typed instance s of t, then TypeInfer(t) is a well-typed instance of t.
 2. TypeInfer(t) is ground if TypeInfer(t) does not fail.
 3. N(TypeInfer(t)) = 0 if TypeInfer(t) does not fail.
-4. Let's assume that s is well-typed, ground, an instance of t, and N(s) = 0. Then s can be obtained from TypeInfer(t) by replacing some occurrences of `PTyUniverse` in TypeInfer(t) with other ground types.
+4. Let's assume that s is well-typed, ground and an instance of t. Then s can be obtained from TypeInfer(t) by replacing some occurrences of `PTyUniverse` in TypeInfer(t) with other ground types and possibly changing some of the `higherorder` flags in TypeInfer(t).
 
-Let's prove these properties. Properties 2 and 3 are immediate. Next, it is easy to see that if there is a well-typed instance s of t, then q will be a well-typed instance of t and s will be an instance of q. This already proves 4. To prove 1, we need to prove that U(q) is a well-typed instance of q. 
-
+Let's prove these properties. Properties 2 and 3 are immediate. Next, it is easy to see that if there is a well-typed instance s of t, then q will be a well-typed instance of t and s will be an instance of q. This already proves 4. To prove 1, we need to prove that H(U(q)) is a well-typed instance of q. The only way H(U(q)) can *not* be a well-typed instance of q is that there is an occurrence of `PTmComb(f, x, None, ty)` in q which got converted to `PTmComb(f', x', Some(h), ty')` in H(U(q)) for h either `true` or `false`, producing conflicting type equations. Because of q = H(q) we know:  
+* f.typeOf is a `PTyVar`
+* x.typeOf is a `PTyVar` or is `PTyUniverse`
+* ty is a `PTyVar` or is `PTyUniverse`
+This implies that all of f'.typeOf, x'.typeOf and ty' are `PTyUniverse`, which in turn implies that h is `false`. 
 
  
  

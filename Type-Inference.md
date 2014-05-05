@@ -81,6 +81,10 @@ The system is computed recursively over the structure of t in a standard fashion
 H(t): Compute `higherorder`
 -----------------------------
 
+Under certain conditions we can replace an occurrence of `PTmComb(f, x, None, ty)` in a preterm t
+with `PTmComb(f, x, Some(`h`), ty)`, where `h` is either `true` or `false`. 
+
+
 The Algorithm
 -------------
 We can now describe the type inference algorithm.

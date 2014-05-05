@@ -111,16 +111,16 @@ Let H(t) be the preterm resulting from making all such possible replacements in 
 
 The Algorithm
 -------------
-Let U(t) be the result of replacing all type variables in the preterm t by `PTyUniverse`.    
-We can now describe the type inference algorithm T(t) for a given preterm t. We assume that if any application of G fails, then T fails as well.
+Let U(t) be the result of replacing all type variables in the preterm t by `PTyUniverse`, and let Infer(t) = G(H(t)).    
+We can now describe the type inference algorithm T(t) for a given preterm t. We assume that if any application of Infer fails, then T fails as well.
 
-    p := G(H(result from replacing any occurrences of PTyAny in t by fresh PTyVars))
-    while(H(p) != p) {
-      p := G(H(p))
+    p := Infer(result from replacing all occurrences of PTyAny in t by fresh PTyVars)
+    while(Infer(p) != p) {
+      p := Infer(p)
     }
     U(p)
 
-This algorithm obviously terminates after at most N iterations, where N is the number of occurrences of `PTmComb(_, _, None,_)` in t. The properties of the algorithm follow by showing that it is equivalent to the algorithm which results from changing the last line from `U(p)` to `G(H(U(p)))`:
+This algorithm obviously terminates after at most N iterations, where N is the number of occurrences of `PTmComb(_, _, None, _)` in t. The properties of the algorithm follow by showing that it is equivalent to the algorithm which results from changing the last line from `U(p)` to `Infer(U(p))`:
 
 Let's assume that those two algorithms differ. 
 

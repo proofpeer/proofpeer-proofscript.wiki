@@ -125,11 +125,11 @@ Here `cantBeUniv` and `cantBeFun` are defined as follows:
 Let H(t) be the preterm resulting from making all such possible replacements in the preterm t. It has the following properties:
 
 1. If s is well-typed and an instance of t, then s is also an instance of H(t).
-2. H(t) is an instance of t. 
-3. If t is well-typed, then so is H(t).
-3. G(G(t)) = G(t) if G(t) does not fail.
-4. N(G(t)) = N(t) if G(t) does not fail.
-
+2. H(t) is an instance of t. If t is well-typed, then so is H(t).
+3. H(H(t)) = H(t).
+4. N(H(t)) <= N(t).
+5. N(H(t)) = N(t) implies H(t) = t.
+6. If t is ground, then N(H(t)) = 0, i.e. then H(t) has no functional ambiguities.
 
 The Algorithm TypeInfer(t)
 --------------------------
@@ -140,15 +140,18 @@ We can now describe the type inference algorithm TypeInfer(t) for a given preter
     while(H(p) != p) {
       p := G(H(p))
     }
-    H(U(p))
+    q := p
+    H(U(q))
 
-This algorithm terminates after at most N(t) iterations, where N(t) is the number of occurrences of `PTmComb(_, _, None, _)` in t. This follows from the fact that if N(G(H(p)) <= N(p) then N(H(p)) <= N(p) which implies H(p) = p.
+This algorithm terminates after at most N(t) iterations. This follows from the fact that if N(G(H(p)) >= N(p) then N(H(p)) >= N(p) which implies H(p) = p.
 
-If the algorithm fails, then the only reason it can fail is because some application of G failed. Because both G and H preserve well-typed
+TypeInfer(t) has the following properties:
 
-Also note that TypeInfer(t) will have no occurrences of `PTmComb(_, _, None, _)` in it, so the algorithm resolves all function application disambiguities.
+1. If there is a well-typed s which is an instance of t, then TypeInfer(t) is a well-typed instance of t.
+2. TypeInfer(t) is ground if TypeInfer(t) does not fail.
+3. N(TypeInfer(t)) = 0 if TypeInfer(t) does not fail.
+4. Let's assume that s is well-typed, ground, an instance of t, and N(s) = 0. Then s can be obtained from TypeInfer(t) by replacing some occurrences of `PTyUniverse` in TypeInfer(t) with other ground types.
 
-All properties of the algorithm follow easily from the fact that G(TypeInfer(t)) = TypeInfer(t). Let us prove this fact.
 
  
  

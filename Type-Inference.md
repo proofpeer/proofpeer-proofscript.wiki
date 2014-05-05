@@ -153,10 +153,12 @@ TypeInfer(t) has the following properties:
 4. Let's assume that s is well-typed, ground and an instance of t. Then s can be obtained from TypeInfer(t) by replacing some occurrences of `PTyUniverse` in TypeInfer(t) with other ground types and possibly changing some of the `higherorder` flags in TypeInfer(t).
 
 Let's prove these properties. Properties 2 and 3 are immediate. Next, it is easy to see that if there is a well-typed instance s of t, then q will be a well-typed instance of t and s will be an instance of q. This already proves 4. To prove 1, we need to prove that H(U(q)) is a well-typed instance of q. The only way H(U(q)) can *not* be a well-typed instance of q is that there is an occurrence of `PTmComb(f, x, None, ty)` in q which got converted to `PTmComb(f', x', Some(h), ty')` in H(U(q)) for h either `true` or `false`, producing conflicting type equations. Because of q = H(q) we know:  
+
 * f.typeOf is a `PTyVar`
 * x.typeOf is a `PTyVar` or is `PTyUniverse`
 * ty is a `PTyVar` or is `PTyUniverse`
-This implies that all of f'.typeOf, x'.typeOf and ty' are `PTyUniverse`, which in turn implies that h is `false`. 
+
+This implies that all of f'.typeOf, x'.typeOf and ty' are `PTyUniverse`, which in turn implies that h is `false`. But the type equations added in this case are just f'.typeOf = `PTyUniverse`, x'.typeOf = `PTyUniverse` and ty` = `PTyUniverse`, and therefore cannot possibly produce a conflict. 
 
  
  

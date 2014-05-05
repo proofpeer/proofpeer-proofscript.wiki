@@ -25,9 +25,10 @@ For example, the expression `∀ x. ∀ y. x y = y` can be typed in infinitely m
   
 Our type inference algorithm has the following properties, which (as will become apparent) uniquely determine it:
 
-1. The algorithm will yield a typing if there is a typing at all.
+1. Our algorithm will yield a typing if there is a typing at all.
 2. Preference is given to the type `𝒰` over all other types. 
 
+In the above scenario, our algorithm will yield the typing `x : 𝒰` and `y : 𝒰`. 
 
 `Preterm` and `Pretype`
 ----------------------- 

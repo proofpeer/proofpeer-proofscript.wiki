@@ -158,7 +158,7 @@ Let's prove these properties. Properties 2 and 3 are immediate. Next, it is easy
 * x.typeOf is a `PTyVar` or is `PTyUniverse`
 * ty is a `PTyVar` or is `PTyUniverse`
 
-This implies that all of f'.typeOf, x'.typeOf and ty' are `PTyUniverse`, which in turn implies that h is `false`. But the type equations added in this case are just f'.typeOf = `PTyUniverse`, x'.typeOf = `PTyUniverse` and ty` = `PTyUniverse`, and therefore cannot possibly produce a conflict. 
+This implies that all of f'.typeOf, x'.typeOf and ty' are `PTyUniverse`, which in turn implies that h is `false`. But the type equations added in this case are just f'.typeOf = `PTyUniverse`, x'.typeOf = `PTyUniverse` and ty' = `PTyUniverse`, and therefore cannot possibly produce a conflict. 
 
  
  

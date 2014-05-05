@@ -112,7 +112,7 @@ Let H(t) be the preterm resulting from making all such possible replacements in 
 The Algorithm
 -------------
 Let U(t) be the result of replacing all type variables in the preterm t by `PTyUniverse`.    
-We can now describe the type inference algorithm T(t) for a given preterm t. We assume that if any application of G below fails, then T fails as well.
+We can now describe the type inference algorithm T(t) for a given preterm t. We assume that if any application of G fails, then T fails as well.
 
     p := G(H(result from replacing any occurrences of `PTyAny` in t by fresh`PTyVar`s))
     while(H(p) != p) {

@@ -65,4 +65,8 @@ The `PTmName` constructor is used to refer to both constants and bound variables
 * an unqualified name refers to either the innermost bound variable with the same name, or, if no such bound variable exists, to a constant (with a possibly qualified name) in the context. 
 
 Apart from typing annotations and a more relaxed name resolution, the biggest difference between `Preterm`s and `Term`s is that `Preterm` combinations, represented via the `PTmComb` constructor, can correspond to either meta-function application (`higherorder` is `Some(true)` then) or to set-function application (`higherorder` is `Some(false)` then). It is also possible that it is not specified which kind of application is meant (`higherorder` is `None` then).  
+
+Computing Type Equalities
+-------------------------
+For a `Preterm` `t` to be well-typed, we can compute a system of type-equalities, which we can then solve for a most general polymorphic typing. When such a typing exists, let G(`t`) be the `Preterm` resulting from applying this typing to `t`.
  

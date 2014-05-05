@@ -111,7 +111,7 @@ Let H(t) be the preterm resulting from making all such possible replacements in 
 
 The Algorithm
 -------------
-Let U(t) be the result of replacing all type variables in the preterm t by `PTyUniverse`.
+Let U(t) be the result of replacing all type variables in the preterm t by `PTyUniverse`.    
 We can now describe the type inference algorithm T(t) for a given preterm t:
 
 1. p := result from replacing any occurrences of `PTyAny` in t by fresh`PTyVar`s. 

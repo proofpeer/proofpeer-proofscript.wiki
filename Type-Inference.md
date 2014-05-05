@@ -120,8 +120,9 @@ We can now describe the type inference algorithm TypeInfer(t) for a given preter
     }
     H(U(p))
 
-This algorithm obviously terminates after at most N iterations, where N is the number of occurrences of `PTmComb(_, _, None, _)` in t. Also note that TypeInfer(t) will have no occurrences of `PTmComb(_, _, None, _)` in it, because U(p) contains only ground types, and for these we can easily disambiguate between set-functions and meta-functions.
+This algorithm obviously terminates after at most N iterations, where N is the number of occurrences of `PTmComb(_, _, None, _)` in t. Also note that TypeInfer(t) will have no occurrences of `PTmComb(_, _, None, _)` in it, so the algorithm resolves all function application disambiguities.
 
+All properties of the algorithm follow easily from the fact that G(TypeInfer(t)) = TypeInfer(t). Let us prove this fact.
 
  
  

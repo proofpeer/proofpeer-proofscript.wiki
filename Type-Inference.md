@@ -114,13 +114,13 @@ The Algorithm
 Let U(t) be the result of replacing all type variables in the preterm t by `PTyUniverse`.    
 We can now describe the type inference algorithm T(t) for a given preterm t. We assume that if any application of G below fails, then T fails as well.
 
-    p := G(H(result from replacing any occurrences of `PTyAny` in t by fresh`PTyVar`s) 
+    p := G(H(result from replacing any occurrences of `PTyAny` in t by fresh`PTyVar`s))
     while(H(p) != p) {
       p := G(H(p))
     }
     U(p)
 
-This algorithm obviously terminates after at most N steps, where N is the number of occurrences of `PTmComb(_, _, None,_)` in t. The properties of the algorithm follow by showing that it is equivalent to the algorithm which results from changing the last line from `U(p)` to `G(U(p))`:
+This algorithm obviously terminates after at most N steps, where N is the number of occurrences of `PTmComb(_, _, None,_)` in t. The properties of the algorithm follow by showing that it is equivalent to the algorithm which results from changing the last line from `U(p)` to `G(H(U(p)))`:
 
 Let's assume that those two algorithms differ. 
 

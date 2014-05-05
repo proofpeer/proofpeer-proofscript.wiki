@@ -66,7 +66,7 @@ The `PTmName` constructor is used to refer to both constants and bound variables
 
 Apart from typing annotations and a more relaxed name resolution, the biggest difference between `Preterm`s and `Term`s is that `Preterm` combinations, represented via the `PTmComb` constructor, can correspond to either meta-function application (`higherorder` is `Some(true)` then) or to set-function application (`higherorder` is `Some(false)` then). It is also possible that it is not specified which kind of application is meant (`higherorder` is `None` then).  
 
-G(t): Computing Type Equalities
+G(t): Compute Type Equalities
 ---------------------------------
 For a preterm t to be well-typed, we can compute a system of type-equalities, which we can then solve for a most general polymorphic typing (for how to compute such a solution, see [[Term Rewriting and All That|http://ebooks.cambridge.org/ebook.jsf?bid=CBO9781139172752]], section 4.5: Syntactic Unification). When such a typing exists, let G(t) be the preterm resulting from applying this typing to t. 
 

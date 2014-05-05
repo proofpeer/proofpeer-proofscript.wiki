@@ -18,6 +18,7 @@ For example, the term `∀ x. ∀ y. x y = y` can be typed in infinitely many wa
   * `x : (𝒫 → 𝒰) → (𝒫 → 𝒰)` and `y : (𝒫 → 𝒰)`
   * `x : (𝒰 → 𝒫) → (𝒰 → 𝒫)` and `y : (𝒰 → 𝒫)`
   * ...
+
   All of these could be summarized via the polymorphic typing `x : α → β` and `y : α`.
   
   

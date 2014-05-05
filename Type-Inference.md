@@ -8,7 +8,7 @@ The type inference algorithm is based on the usual Hindley-Milner type inference
 1. Our syntax does not distinguish between meta-function application and set-function application.
 2. For us type inference must result in ground terms, i.e. terms containing no type variables. But Hindley-Milner type inference will compute the most general *polymorphic* typing. 
 
-For example, the term `∀ x. ∀ y. x y = y` can be typed in infinitely many ways:
+For example, the expression `∀ x. ∀ y. x y = y` can be typed in infinitely many ways:
 
 * `x` could be a set-function, leading to the typing `x : 𝒰` and `y : 𝒰`.
 * If `x` is a meta-function instead, then infinitely many typings are possible:
@@ -21,7 +21,7 @@ For example, the term `∀ x. ∀ y. x y = y` can be typed in infinitely many wa
   * `x : (𝒰 → 𝒫) → (𝒰 → 𝒫)` and `y : (𝒰 → 𝒫)`
   * ...
 
-  All of these could be summarized via the polymorphic typing `x : α → α` and `y : α`.
+  All of these typings could be summarized via the polymorphic typing `x : α → α` and `y : α`.
   
   
 

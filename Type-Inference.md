@@ -72,6 +72,8 @@ For a preterm `t` to be well-typed, we can compute a system of type-equalities, 
 
 The system is computed recursively over the structure of `t` in a standard fashion. The `PTmComb` case yields different equations depending on the `higherorder` flag:
 * `PTmComb(f, x, Some(true), ty)`:     
-  the equation `f.typeOf` = `PTyFun(x.typeOf, ty)` is added.  
+  The equation `f.typeOf` = `PTyFun(x.typeOf, ty)` is added to the equations resulting from `f` and `x`. 
 * `PTmComb(f, x, Some(false), ty)`:     
-  the equations `f.typeOf` = `PTyUniverse`, `x.typeOf` = `PTyUniverse` and `ty.typeOf` = `PTyUniverse` are added. 
+  The equations `f.typeOf` = `PTyUniverse`, `x.typeOf` = `PTyUniverse` and `ty.typeOf` = `PTyUniverse` are added to the equations resulting from `f` and `x`.
+* `PTmComb(f, x, None, ty)`:     
+  No equations are added to the equations resulting from `f` and `x`. 

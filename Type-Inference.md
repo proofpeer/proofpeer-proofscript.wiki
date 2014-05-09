@@ -1,7 +1,7 @@
 Introduction
 ------------
 
-The syntax module transforms a string into `Preterm`s and `Pretype`s which are then transformed via type inference into `Term`s and `Type`s (see [[The Logical Kernel]] for details on `Term` and `Type`).
+The syntax module transforms a string into a `Preterm` which is then transformed via type inference into a `Term` (see [[The Logical Kernel]] for details on `Term` and `Type`).
 
 Our type inference algorithm is based on the usual Hindley-Milner type inference algorithm, but there are complications: 
 

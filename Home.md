@@ -11,5 +11,6 @@ The ultimate goal of ProofScript is to be all of the following:
 Contents
 ======== 
 
-* [[The logical kernel|The Logical Kernel]]
+* [[The Logical Kernel]]
+* [[Type Inference for HOL/ZF|Type Inference]]
 * [[Preliminary thoughts about Hiproofs and Proofscript|Hiproofs and Proofscript]]

@@ -187,7 +187,13 @@ The final step of TypeInfer(t) is to instantiate all remaining type variables wi
 where `U'(q)` is the result of replacing all occurrences of `PTmComb(f, x, None, ty)` in `q`
 with `PTmComb(f, x, Some(true), ty)`.
 
-TypeInfer' works well for patterns A and B, inferring the type 
+TypeInfer' works well for patterns A and B, inferring the type α for p and q, and the type α → 𝒫 for P, where α is a type variable. These polymorphic types in patterns exist only at an intermediate stage which is not visible to the end user, and therefore do not contradict𝜶 our strategy of only exposing monomorphic types to the end user.
+
+There are other patterns than A or B for which TypeInfer' still does not behave as we would like. Consider pattern C:
+
+
+
+ 
 
 
 

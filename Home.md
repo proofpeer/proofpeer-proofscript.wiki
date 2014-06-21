@@ -12,5 +12,5 @@ Contents
 ======== 
 
 * [[The Logical Kernel]]
-* [[Type Inference for HOL/ZF|Type Inference]]
+* [[Type Inference for HOL/ZF]]
 * [[Preliminary thoughts about Hiproofs and Proofscript|Hiproofs and Proofscript]]

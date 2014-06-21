@@ -203,7 +203,7 @@ The patterns we are considering are from the higher-order pattern fragment disco
     }
     H(U'(F(p)))
 
-where F(p) replaces any maximal long occurrence of
+where F(p) replaces any maximally long occurrence of
 
     ‹P› ? x1 ? x2 ? x3 ... ? xn
 

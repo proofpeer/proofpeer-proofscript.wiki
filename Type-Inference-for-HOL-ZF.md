@@ -162,15 +162,23 @@ This implies that all of f'.typeOf, x'.typeOf and ty' are `PTyUniverse`, which i
 
 Type Inference for Patterns
 ---------------------------
-So far we have been concerned with type inference for terms. ProofScript also allows to do pattern matching on terms. The patterns are the Dale Miller higher order patterns. The difference between type inference for terms and type inference for patterns is that while we want monomorphic terms, we want to allow *polymorphic* patterns. This is because some of the type information left out from the pattern specification might be provided by the term which is matched against the pattern. Consider for example the pattern
+So far we have been concerned with type inference for terms. ProofScript also allows to do pattern matching on terms. The difference between type inference for terms and type inference for patterns is that while we want monomorphic terms, we want to allow *polymorphic* patterns. This is because some of the type information left out from the pattern specification might be provided by the term which is matched against the pattern. Consider for example the pattern U
 
     '‹p› = ‹q›'  
 
-or the pattern
+or the pattern V
 
     '∀ x. ‹P› x'
 
-where p, q, and P are the meta variables which become instantiated during matching.
+where p, q, and P are the meta variables which become instantiated during matching. If we apply the above type inference for terms to these patterns, then the inferred type for p and q is 𝒰, and for P it is 𝒰 → ℙ. This means that 
+
+* U would not match '⊥ = ⊥', and 
+* V would not match '∀ x. x ∨ ¬x'. 
+
+
+
+
+
 
  
  

@@ -182,7 +182,7 @@ The final step of TypeInfer(t) is to instantiate all remaining type variables wi
     while(H(p) != p) {
       p := G(H(p))
     }
-    H(U'(p))
+    G(U'(p))
 
 where `U'(p)` is the result of replacing all occurrences of `PTmComb(f, x, None, ty)` in `p`
 with `PTmComb(f, x, Some(false), ty)`.
@@ -201,7 +201,7 @@ The patterns we are considering are from the higher-order pattern fragment disco
     while(H(p) != p) {
       p := G(H(p))
     }
-    H(U'(F(p)))
+    G(U'(F(p)))
 
 where F(p) replaces any maximally long occurrence of
 
@@ -213,4 +213,4 @@ where ‹P› denotes a free variable, ? denotes undecided applications, and all
 
 where ! denotes higher-order application.
 
-TypeInferPat works for patterns A, B and C and is the algorithm currently used for pattern type inference. Although it seems likely that H applied to U'(F(p)) in the final step will always succeed, this has not been proven (yet), and is also not assumed in the actual implementation: in case H applied to U'(F(p)) fails, the pattern will simply be declared invalid.
+TypeInferPat works for patterns A, B and C and is the algorithm currently used for pattern type inference. Although it seems likely that in the final step U'(F(p)) can be well-typed if p can, this has not been proven, and is also not assumed in the actual implementation: in case G applied to U'(F(p)) fails, the pattern will simply be declared ill-typed.

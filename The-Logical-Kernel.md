@@ -60,7 +60,7 @@ There are two types of names in the logical kernel: `Name` and `IndexedName`:
 *  `IndexedName` is just a string, together with an optional index. Indexing names is useful for renaming bound variables. It is also useful because contexts cannot introduce names that have been already introduced earlier; in such a case an index can be chosen that makes the name unique.
 *  `Name` is an `IndexedName` together with an optional *namespace*. In general we adopt the convention that names without a namespace are only locally visible, i.e. cannot be accessed from outside the namespace they appear in. A name with a namespace is called a *qualified name*, otherwise it is called an *unqualified name*.
 
-Note that an `IndexedName` is case-sensitive, while a namespace is not (_this is yet to be implemented!!_).
+Note that an `IndexedName` is case-sensitive, while a namespace is not.
   
 `Theorem`
 ---------
@@ -98,21 +98,16 @@ As already mentioned, contexts know which constants have been introduced and wha
 There are four primitive ways of creating a new context from an existing one:
 
   		def introduce(const_name : Name, ty : Type) : Context
-  		def assume(thm_name : Name, assumption : Term) : Theorem
-  		def define(const_name : Name, thm_name : Name, tm : Term) : Theorem
-  		def choose(const_name : Name, thm_name : Name, thm : Theorem) : Theorem
+  		def assume(assumption : Term) : Theorem
+  		def define(const_name : Name, tm : Term) : Theorem
+  		def choose(const_name : Name, thm : Theorem) : Theorem
    
 Note that while `assume`, `define`, and `choose` return all theorems instead of contexts, the newly created context can be obtained from the returned theorems.
 
 The primitives `introduce`, `assume`, `define` correspond to Isabelle/Isar's primitives `fix`, `assume` and `def`, respectively. The primitive `choose` expects a theorem
 that has the shape of a series of universal quantifications followed by an existential quantification and introduces a skolemized constant for which the theorem (with the existential quantification eliminated) holds. The `choose` primitive is as powerful as the Hilbert choice operator found in other HOL systems.
-   
-It is possible to associate theorems with names, and to look them up:   
-
-  		def lookupTheorem(thm_name : Name) : Option[Theorem]
-  		def storeTheorem(thm_name : Name, thm : Theorem) : Context
-    
-There are the usual logical inference rules:  
+       
+There are the usual logical inference rules, for example  
   
   		def reflexive(a : Term) : Theorem
   		def beta(a : Term) : Theorem 
@@ -120,9 +115,9 @@ There are the usual logical inference rules:
   		def transitive(p : Theorem, q : Theorem) : Theorem
   		def comb(p : Theorem, q : Theorem) : Theorem
   		def modusponens(p : Theorem, q : Theorem) : Theorem 
-  		def abs(p : Theorem) : Theorem
-  		def equiv(p : Theorem, q : Theorem) : Theorem
-  		def instantiate(p : Theorem, insts : List[Option[Term]]) : Theorem
+                ...
+
+and more.
 
 All of the inference rules expect and produce theorems within the current context. In order to transfer theorems betweens contexts, the `lift` method is used:
 
@@ -140,6 +135,8 @@ Most of the functionality of the ProofPeer logical kernel lies with the `Context
   		def contextOfNamespace(namespace : String) : Option[Context]
   		def createNewNamespace(namespace : String, parents : Set[String]) : Context
   		def completeNamespace(context : Context) : Context 
+                def parentsOfNamespace(namespace : Namespace) : Option[Set[Namespace]]
+                def aliasesOfNamespace(namespace : Namespace) : Option[Aliases]
 	}
     
 Implementation

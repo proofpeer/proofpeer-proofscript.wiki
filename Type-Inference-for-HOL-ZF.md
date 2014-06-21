@@ -162,18 +162,38 @@ This implies that all of f'.typeOf, x'.typeOf and ty' are `PTyUniverse`, which i
 
 Type Inference for Patterns
 ---------------------------
-So far we have been concerned with type inference for terms. ProofScript also allows to do pattern matching on terms. The difference between type inference for terms and type inference for patterns is that while we want monomorphic terms, we want to allow *polymorphic* patterns. This is because some of the type information left out from the pattern specification might be provided by the term which is matched against the pattern. Consider for example the pattern U
+So far we have been concerned with type inference for terms. ProofScript also allows to do pattern matching on terms. The difference between type inference for terms and type inference for patterns is that while we want monomorphic terms, we want to allow *polymorphic* patterns. This is because some of the type information left out from the pattern specification might be provided by the term which is matched against the pattern. Consider for example the pattern A
 
     '‹p› = ‹q›'  
 
-or the pattern V
+or the pattern B
 
     '∀ x. ‹P› x'
 
-where p, q, and P are the meta variables which become instantiated during matching. If we apply the above type inference for terms to these patterns, then the inferred type for p and q is 𝒰, and for P it is 𝒰 → ℙ. This means that 
+where p, q, and P are the meta variables which become instantiated during matching. If we apply the above type inference for terms to these patterns, then the inferred type for p and q is 𝒰, and for P it is 𝒰 → 𝒫. This means that 
 
-* U would not match '⊥ = ⊥', and 
-* V would not match '∀ x. x ∨ ¬x'. 
+* A would not match '⊥ = ⊥', and 
+* B would not match '∀ x. x ∨ ¬x'. 
+
+Therefore we need to modify our type inference algorithm for patterns, so that the above actually matches. 
+The final step of TypeInfer(t) is to instantiate all remaining type variables with 𝒰. Instead, we set all undecided higher-order flags to `Some(false)`, leading to the following algorithm TypeInfer'(pattern):
+
+    p := G(H(result from replacing all occurrences of PTyAny in pattern by fresh PTyVars))
+    while(H(p) != p) {
+      p := G(H(p))
+    }
+    H(U'(q))
+
+where `U'(q)` is the result of replacing all occurrences of `PTmComb(f, x, None, ty)` in `q`
+with `PTmComb(f, x, Some(true), ty)`.
+
+TypeInfer' works well for patterns A and B, inferring the type 
+
+
+
+
+
+
 
 
 

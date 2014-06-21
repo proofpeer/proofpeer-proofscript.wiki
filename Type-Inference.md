@@ -160,5 +160,17 @@ Let's prove these properties. Properties 2 and 3 are immediate. Next, it is easy
 
 This implies that all of f'.typeOf, x'.typeOf and ty' are `PTyUniverse`, which in turn implies that h is `false`. But the type equations added in this case are just f'.typeOf = `PTyUniverse`, x'.typeOf = `PTyUniverse` and ty' = `PTyUniverse`, and therefore cannot possibly produce a conflict. 
 
+Type Inference for Patterns
+---------------------------
+So far we have been concerned with type inference for terms. ProofScript also allows to do pattern matching on terms. The patterns are the Dale Miller higher order patterns. The difference between type inference for terms and type inference for patterns is that while we want monomorphic terms, we want to allow *polymorphic* patterns. This is because some of the type information left out from the pattern specification might be provided by the term which is matched against the pattern. Consider for example the pattern
+
+    '‹p› = ‹q›'  
+
+or the pattern
+
+    '∀ x. ‹P› x'
+
+where p, q, and P are the meta variables which become instantiated during matching.
+
  
  

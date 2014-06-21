@@ -197,24 +197,20 @@ TypeInfer'(C) will yield the type 𝒰 for both P and Q instead of the type α �
 
 The patterns we are considering are from the higher-order pattern fragment discovered by Dale Miller. In these patterns, free variables (i.e. those variables which are about to be matched) must only be applied to distinct bound variables. For improving on TypeInfer', we are going to use this restriction on the shape of patterns by deciding in favour of higher-order function application instead of set-theoretic function application whenever this leads to a more general pattern. This results in the algorithm TypeInferPat(pattern):
 
+    p := G(H(result from replacing all occurrences of PTyAny in pattern by fresh PTyVars))
+    while(H(p) != p) {
+      p := G(H(p))
+    }
+    H(U'(F(p)))
 
+where F(p) replaces any maximal long occurrence of
 
+    ‹P› ? x1 ? x2 ? x3 ... ? xn
 
+where ‹P› denotes a free variable, ? denotes undecided applications, and all the xi are distinct bound variables, with
 
+    ‹P› ! x1 ! x2 ! x3 ... ! xn
 
+where ! denotes higher-order application.
 
- 
-
-
-
-
-
-
-
-
-
-
-
-
- 
- 
+TypeInferPat works for patterns A, B and C and is the algorithm currently used for pattern type inference. Although it seems likely that H applied to U'(F(p)) in the final step will always succeed, this has not been proven (yet), and is also not assumed in the actual implementation: in case H applied to U'(F(p)) fails, the pattern will simply be declared invalid.

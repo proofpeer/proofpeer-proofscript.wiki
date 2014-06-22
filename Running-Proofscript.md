@@ -37,7 +37,7 @@ The order of execution of all theory files is given by a topological sorting bas
 
 Editing Scripts
 ---------------
-There is no good editing solution yet for editing ProofScripts, here is a workaround until something becomes available: 
+There is no good editing solution yet for editing proof scripts, here is a workaround until something becomes available: 
 
 *  do `git clone https://github.com/proofpeer/proofpeer-scripteditor.git` to get the editor component of ProofPeer
 *  open the page `proofpeer-scripteditor\experimental\index.html` in your browser
@@ -47,9 +47,8 @@ In the editor component, you can type the following commands to produce Unicode 
   
 | Command        | Character |
 | -------------- |:---------:|
-| col 3 is       | rig       |
-| col 2 is       | centered  |
-| zebra stripes  | are neat  |
+| `\\`           | `\`       |
+| `\univ`        | `𝒰`       |
 
 
 

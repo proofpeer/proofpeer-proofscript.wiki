@@ -43,12 +43,5 @@ There is no good editing solution yet for editing proof scripts, here is a worka
 *  open the page `proofpeer-scripteditor\experimental\index.html` in your browser
 *  copy the content you want to edit into the editor component of the page, after you are done paste the content back into your text editor
 
-In the editor component, you can type the following commands to produce Unicode characters:
-  
-| Command        | Character |
-| -------------- |:---------:|
-| `\\`           | `\`       |
-| `\univ`        | `𝒰`       |
-
 
 

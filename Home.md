@@ -10,7 +10,7 @@ The ultimate goal of ProofScript is to be all of the following:
 
 Getting Started
 ===============
-* [[Running Proofscript in Batch Mode]]
+* [[Running Proofscript]]
 * [[The ProofScript Programming Language]]
 * [[The ProofScript Proof Language]]
 

@@ -42,12 +42,14 @@ There is no good editing solution yet for editing ProofScripts, here is a workar
 *  do `git clone https://github.com/proofpeer/proofpeer-scripteditor.git` to get the editor component of ProofPeer
 *  open the page `proofpeer-scripteditor\experimental\index.html` in your browser
 *  copy the content you want to edit into the editor component of the page, after you are done paste the content back into your text editor
-*  in the editor, you can type the following commands to produce Unicode characters    
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+
+In the editor component, you can type the following commands to produce Unicode characters:
+  
+| Command        | Character |
+| -------------- |:---------:|
+| col 3 is       | rig       |
+| col 2 is       | centered  |
+| zebra stripes  | are neat  |
 
 
 

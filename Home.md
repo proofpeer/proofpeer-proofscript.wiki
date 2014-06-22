@@ -8,12 +8,14 @@ The ultimate goal of ProofScript is to be all of the following:
 * a language for writing down technical documentation, papers, essays, and blogs, similar to Markdown or Latex, but also including functionality akin to javadoc.
 * an interactive experience, combining the best properties of REPLs, math sheets like featured in Mathematica, and two-sided editing like in the blogging software Ghost or the markdown editor Dillinger.
 
-Contents
-======== 
-
-* [[The Logical Kernel]]
-* [[Type Inference for ZFH]]
-* [[Preliminary Thoughts about Hiproofs and Proofscript|Hiproofs and Proofscript]]
+Getting Started
+===============
 * [[Running Proofscript in Batch Mode]]
 * [[The ProofScript Programming Language]]
 * [[The ProofScript Proof Language]]
+
+Advanced Topics
+===============
+* [[The Logical Kernel]]
+* [[Type Inference for ZFH]]
+* [[Preliminary Thoughts about Hiproofs and Proofscript|Hiproofs and Proofscript]]

@@ -32,3 +32,5 @@ You can give multiple directories / files as arguments to the interpreter, for e
     sbt "run scripts /Users/stevenobua/test.thy"
 
 The one thing you have to ensure is that `proofpeer-proofscript/scripts/root.thy` is always among the theory files you are executing. 
+
+The order of execution of all theory files is given by a topological sorting based on theory dependencies. If the execution of a theory fails, none of the dependent theories are executed.

@@ -34,3 +34,14 @@ You can give multiple directories / files as arguments to the interpreter, for e
 The one thing you have to ensure is that `scripts/root.thy` is always among the theory files you are executing. 
 
 The order of execution of all theory files is given by a topological sorting based on theory dependencies. If the execution of a theory fails, none of the dependent theories are executed.
+
+Editing Scripts
+---------------
+There is no good editing solution yet for editing ProofScripts, here is a workaround until something becomes available: 
+
+*  do `git clone https://github.com/proofpeer/proofpeer-scripteditor.git` to get the editor component of ProofPeer
+*  open the page `proofpeer-scripteditor\experimental\index.html` in your browser
+*  copy the content you want to edit into the editor component of the page, after you are done paste the content back into your text editor
+
+
+

@@ -14,9 +14,9 @@ Assuming you have [[SBT (Scala Build Tool)|http://www.scala-sbt.org/]] installed
     sbt publish-local
     cd ..
 
-   git clone https://github.com/proofpeer/proofpeer-proofscript.git
-   cd proofpeer-proofscript
-   sbt compile
+    git clone https://github.com/proofpeer/proofpeer-proofscript.git
+    cd proofpeer-proofscript
+    sbt compile
 
 Executing Scripts
 -----------------

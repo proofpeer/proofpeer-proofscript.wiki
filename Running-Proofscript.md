@@ -23,4 +23,12 @@ Executing Scripts
 
 To run the interpreter, go to the `proofpeer-proofscript` directory and execute
 
-   sbt "run scripts"
+    sbt "run scripts"
+
+This tells the interpreter to search through the `proofpeer-proofscript/scripts` directory and treat all .thy files it finds there or in one of its subdirectories as a ProofScript theory. Note that there is no relation enforced between the name or location of a theory file and its content.
+
+You can give multiple directories / files as arguments to the interpreter, for example:
+
+    sbt "run scripts /Users/stevenobua/test.thy"
+
+The one thing you have to ensure is that `proofpeer-proofscript/scripts/root.thy` is always among the theory files you are executing. 

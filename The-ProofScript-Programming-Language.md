@@ -10,3 +10,7 @@ Here is Hello World in ProofScript:
 
     show "Hello World!"
 
+This will yield the output (in the current [[batch mode interpreter|Running ProofScript]]):
+
+    ** show (\examples\HelloWorld:4): "Hello World!"
+

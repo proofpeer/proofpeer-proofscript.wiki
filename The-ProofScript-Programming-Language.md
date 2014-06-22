@@ -8,7 +8,7 @@ Hello World
 
     show "Hello World!"
 
-You can run this program in the [[ProofScript batch mode interpreter|Running ProofScript]] by changing to the directory into which you cloned the proofpeer-proofscript repository, and issueing
+You can run this program in the [[ProofScript batch mode interpreter|Running ProofScript]] by changing to the directory into which you cloned the `proofpeer-proofscript` repository, and issueing
 
     sbt "run scripts/root.thy scripts/examples/HelloWorld.thy"
 
@@ -22,4 +22,4 @@ Data Types
 ----------
 ProofScript has the following data types: *booleans*, *integers*, *strings* and *vectors*. It also has *contexts*, *terms* and *theorems*, but these are described [[elsewhere|The ProofScript Proof Language]].
 
-The theory [[`\examples\DataTypes`|]] provides an overview over what literals and operations are available for the various datatypes.
+The theory [[`\examples\DataTypes`|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/DataTypes.thy]] provides an overview over what literals and operations are available for the various datatypes.

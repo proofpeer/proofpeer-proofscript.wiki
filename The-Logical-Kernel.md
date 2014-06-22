@@ -131,12 +131,12 @@ This transfers `thm` into a theorem of the given context. Note that the shape of
 Most of the functionality of the ProofPeer logical kernel lies with the `Context` trait. The `Kernel` trait itself therefore just manages namespaces:
 
 	trait Kernel {
-  		def completedNamespaces : Set[String]
-  		def contextOfNamespace(namespace : String) : Option[Context]
-  		def createNewNamespace(namespace : String, parents : Set[String]) : Context
-  		def completeNamespace(context : Context) : Context 
-                def parentsOfNamespace(namespace : Namespace) : Option[Set[Namespace]]
-                def aliasesOfNamespace(namespace : Namespace) : Option[Aliases]
+            def completedNamespaces : Set[String]
+            def contextOfNamespace(namespace : String) : Option[Context]
+            def createNewNamespace(namespace : String, parents : Set[String]) : Context
+            def completeNamespace(context : Context) : Context 
+            def parentsOfNamespace(namespace : Namespace) : Option[Set[Namespace]]
+            def aliasesOfNamespace(namespace : Namespace) : Option[Aliases]
 	}
     
 Implementation

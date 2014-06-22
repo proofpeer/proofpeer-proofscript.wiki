@@ -14,3 +14,5 @@ Contents
 * [[The Logical Kernel]]
 * [[Type Inference for ZFH]]
 * [[Preliminary thoughts about Hiproofs and Proofscript|Hiproofs and Proofscript]]
+* [[The ProofScript Programming Language]]
+* [[The ProofScript Proof Language]]

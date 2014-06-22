@@ -8,8 +8,8 @@ Hello World
 
     show "Hello World!"
 
-This will yield the output (in the current [[batch mode interpreter|Running ProofScript]]):
+This proof script will yield the output (in the current [[batch mode interpreter|Running ProofScript]]):
 
     ** show (\examples\HelloWorld:4): "Hello World!"
 
-Each ProofScript program / theory belongs to a unique namespace, and this namespace is declared via the `theory` header. Each theory (except theory `\root`) extends one or more  parent theories. Namespaces are case-insensitive. 
+Each ProofScript program / theory belongs to a unique namespace, and this namespace is declared as part of the `theory` header. Also, each theory (except theory `\root`, which has no parent theories) extends one or more  parent theories. Namespaces are case-insensitive. 

@@ -195,7 +195,7 @@ There are other patterns than A or B for which TypeInfer' still does not behave 
 
 TypeInfer'(C) will yield the type 𝒰 for both P and Q instead of the type α → β. This means that C will match the term '∀ x. f x = g x', matching P to 'f : 𝒰' and Q to 'g : 𝒰', but not match the term '∀ x. ⊥ = (x ∨ ¬x)'. Would the type of P and Q instead be inferred as α → β, then P would be successfully matched to 'x ↦ ⊥' and Q to 'x ↦ x ∨ ¬x'. Note that in this case the term '∀ x. f x = g x' would still be successfully matched: P would be 'x ↦ f x', and Q would be 'x ↦ g x'.
 
-The patterns we are considering are from the higher-order pattern fragment discovered by Dale Miller. In these patterns, free variables (i.e. those variables which are about to be matched) must only be applied to distinct bound variables. For improving on TypeInfer', we are going to use this restriction on the shape of patterns by deciding in favour of higher-order function application instead of set-theoretic function application whenever this leads to a more general pattern. This results in the algorithm TypeInferPat(pattern):
+The patterns we are considering are from the higher-order pattern fragment discovered by Dale Miller. In these patterns, free variables (i.e. those variables which are about to be matched) must only be applied to distinct bound variables. For improving on TypeInfer', we are going to use this restriction on the shape of patterns by deciding in favour of higher-order function application instead of set-theoretic function application whenever this leads to a more general valid pattern. This results in the algorithm TypeInferPat(pattern):
 
     p := G(H(result from replacing all occurrences of PTyAny in pattern by fresh PTyVars))
     while(H(p) != p) {

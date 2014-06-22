@@ -13,6 +13,7 @@ Contents
 
 * [[The Logical Kernel]]
 * [[Type Inference for ZFH]]
-* [[Preliminary thoughts about Hiproofs and Proofscript|Hiproofs and Proofscript]]
+* [[Preliminary Thoughts about Hiproofs and Proofscript|Hiproofs and Proofscript]]
+* [[Running Proofscript in Batch Mode]]
 * [[The ProofScript Programming Language]]
 * [[The ProofScript Proof Language]]

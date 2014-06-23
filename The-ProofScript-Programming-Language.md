@@ -90,6 +90,16 @@ The meaning of this is the same as
 
     val define_later = nil
 
+You could for example use this style of declaration like that:
+
+    val init
+    if v < 10 then
+      init = v * 10
+    else
+      init = v * 12
+    show init
+
+
 
 
 

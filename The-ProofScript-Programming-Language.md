@@ -20,7 +20,7 @@ Each ProofScript program / theory belongs to a unique namespace, and this namesp
 
 Data Types
 ----------
-ProofScript has the following data types: *booleans*, *integers*, *strings* and *vectors*. It also has *contexts*, *terms* and *theorems*, but these are described [[elsewhere|The ProofScript Proof Language]].
+ProofScript has the following data types: *nil*, *booleans*, *integers*, *strings*, *vectors* and *functions*. It also has *contexts*, *terms* and *theorems*, but these are described [[elsewhere|The ProofScript Proof Language]].
 
 The theory [[\examples\DataTypes|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/DataTypes.thy]] provides an overview over what literals and operations are available for the various datatypes.
 

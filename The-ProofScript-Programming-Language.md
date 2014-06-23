@@ -106,15 +106,25 @@ The above example features an `if`-statement which is one of the control flow st
    nested blocks
 *  `if`-`then`-`else`   
    conditional statement
-*  `match`-`case`
-*  `while`-`do`
-*  `for`-`in`-`do`
-*  `val`
-*  `def`
-*  `show`
-*  `fail`
-*  `assert`
+*  `match`-`case`   
+   case distinction
+*  `while`-`do`   
+   general looping
+*  `for`-`in`-`do`   
+   iterating through a vector
+*  `val`      
+   binding names to values
+*  rebinding names to values
+*  `def`   
+   defining mutually recursive functions
+*  `show`   
+   displaying a value
+*  `fail`   
+   signal an execution failure
+*  `assert`   
+   asserting assertions
 *  `failure`
+   asserting failure
 *  a comment statement
   
 Statements are organised in blocks. For two statements to belong to the same block, they must align

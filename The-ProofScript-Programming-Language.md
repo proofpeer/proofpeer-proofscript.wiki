@@ -23,3 +23,23 @@ Data Types
 ProofScript has the following data types: *booleans*, *integers*, *strings* and *vectors*. It also has *contexts*, *terms* and *theorems*, but these are described [[elsewhere|The ProofScript Proof Language]].
 
 The theory [[\examples\DataTypes|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/DataTypes.thy]] provides an overview over what literals and operations are available for the various datatypes.
+
+`assert` and `failure`
+----------------------
+The sample theories make use of two special statements. The `assert` statement takes an expression and evaluates it. If it evaluates to true, execution continues as normal, if it evaluates to false, execution fails.
+
+    # This is basically a noop
+    assert true
+
+    # This will fail execution
+    assert false
+
+While `assert` is used both for writing tests and for inserting guards into regular code, 
+the `failure` statement is exclusively used for writing tests. It takes a block of statements and executes them.
+If any failure occurs, `failure` will succeed and proceed execution as normal. If no failure occurs, `failure` will force execution to fail.
+
+    # This is basically a noop
+    failure (x => x) == (x => x)
+
+    # This will fail execution
+    failure 1 == 1

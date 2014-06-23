@@ -123,7 +123,7 @@ The above example features an `if`-statement which is one of the control flow st
    signal an execution failure
 *  `assert`   
    asserting assertions
-*  `failure`
+*  `failure`   
    asserting failure
 *  a comment statement
   

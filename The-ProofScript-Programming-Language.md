@@ -73,7 +73,14 @@ Once a name has been introduced, you can rebind it in one of the later statement
     n = 2
     show n
 
+Note that this rebinding does not mean that "the memory location of n is overwritten". It just means that the name has a new meaning from the rebinding on. In the following, the assertion holds:
 
+    val q = 5
+    val times_q = x => q * x
+    val u = times_q 7
+    val q = 6
+    val v = times_q 7
+    assert 35 == u == v <> q * 7 == 42
 
 
 

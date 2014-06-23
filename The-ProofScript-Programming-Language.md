@@ -102,6 +102,7 @@ You could for example use this style of declaration like that:
 The above example features an `if`-statement which is one of the control flow statements available in ProofScript. Here is the complete list of proof-unrelated kinds of statements:
 
 *  `val`
+*  `def`
 *  `show`
 *  `fail`
 *  `assert`

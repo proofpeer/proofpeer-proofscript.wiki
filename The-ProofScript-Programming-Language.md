@@ -53,8 +53,8 @@ There is also a `fail` statement available to explicitly force execution to fail
       providing some information for why the fail happened
     fail "because I can"
 
-Naming Things
--------------
+Names
+-----
 
 So far we have only computed values, but of course it is also possible to bind those computed values to names. The simplest way to do this is via the `val` statement:
 
@@ -63,5 +63,18 @@ So far we have only computed values, but of course it is also possible to bind t
     val square = x => x * x
     val square_of_7 = square 7
     show square_of_7
+
+Once a name has been introduced, you can rebind it in one of the later statements, like so:
+
+    val n = 0
+    show n
+    n = 1
+    show n
+    n = 2
+    show n
+
+
+
+
 
 

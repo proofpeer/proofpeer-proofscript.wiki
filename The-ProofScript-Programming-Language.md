@@ -80,13 +80,14 @@ Note that this rebinding does not mean that "the memory location of n is overwri
     val v = times_q 7
     assert 35 == u == v <> q * 7 == 42
 
-Because of the possibility of later rebinding a name, it sometimes makes sense to just declare a name:
+Because of the possibility of later rebinding a name, it sometimes makes sense to just declare names:
 
-    val define_later
+    val define_later_1 define_later_2
 
 The meaning of this is the same as
 
-    val define_later = nil
+    val define_later_1 = nil
+    val define_later_2 = nil
 
 You could for example use this style of declaration like that:
 

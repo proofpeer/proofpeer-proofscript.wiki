@@ -156,3 +156,5 @@ The top-level block of a theory is a 0-block. The kinds of the blocks that appea
        value
    *  _*_ : a statement that appears in a *-block is allowed to produce as many values as it wants,
 
+The various scenarios play out in a natural way which is illustrated in [[\examples\Blocks|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Blocks.thy]].
+

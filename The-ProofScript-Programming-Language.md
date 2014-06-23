@@ -101,7 +101,7 @@ You could for example use this style of declaration like that:
 
 The above example features an `if`-statement which is one of the control flow statements available in ProofScript. Here is the complete list of proof-unrelated kinds of statements:
 
-1)  `val`
+1.  `val`
 *  `def`
 *  `show`
 *  `fail`
@@ -118,5 +118,13 @@ The above example features an `if`-statement which is one of the control flow st
 Statements are organised in blocks. For two statements to belong to the same block, they must align
 on their left hand side, i.e. to their left must only be spaces, and the number of spaces must be the same for both. *Tabs are not recognised as spaces!!*
 
+For example, the block
 
+    # This is a block
+    val x = 10
+    x
+    x + 1
+    x + 2
+
+consists of a comment statement, a `val` statement, and 3 expression statements.
 

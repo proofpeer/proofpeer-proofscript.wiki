@@ -78,9 +78,17 @@ Note that this rebinding does not mean that "the memory location of n is overwri
     val q = 5
     val times_q = x => q * x
     val u = times_q 7
-    val q = 6
+    q = 6
     val v = times_q 7
     assert 35 == u == v <> q * 7 == 42
+
+Because of the possibility of later rebinding a name, it sometimes makes sense to just declare a name:
+
+    val define_later
+
+The meaning of this is the same as
+
+    val define_later = nil
 
 
 

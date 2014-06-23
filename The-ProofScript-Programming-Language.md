@@ -151,8 +151,8 @@ The top-level block of a theory is a 0-block. The kinds of the blocks that appea
 
 *  the kind of the statement
 *  how many values that statement is supposed to produce:       
-   1.  a statement that appears in a 0-block, or in a 1-block but is not the last statement of the 1-block, is not allowed to produce any values, 
-   2.  a statement that appears in a *-block is allowed to produce as many values as it wants,
-   3.  a statement that appears in a 1-block and is the last statement of that block must produce exactly 1 
+   *  _0_ : a statement that appears in a 0-block, or in a 1-block but is not the last statement of the 1-block, is not allowed to produce any values, 
+   *  _1_ : a statement that appears in a 1-block and is the last statement of that block must produce exactly 1 
        value
+   *  _*_ : a statement that appears in a *-block is allowed to produce as many values as it wants,
 

@@ -49,5 +49,6 @@ There is also a `fail` statement available to explicitly force execution to fail
     # This will make execution fail
     fail
 
-    # This will also make execution fail while also providing some information for while the fail happened
+    # This will also make execution fail while also providing some information 
+      for why the fail happened
     fail "because I can"

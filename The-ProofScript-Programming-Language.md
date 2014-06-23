@@ -101,19 +101,21 @@ You could for example use this style of declaration like that:
 
 The above example features an `if`-statement which is one of the control flow statements available in ProofScript. Here is the complete list of proof-unrelated kinds of statements:
 
-1.  `val`
+1.  an expression statement
+*  `do` and `do*`
+   explicit subblocks
+*  `if`-`then`-`else`
+   conditional statement
+*  `match`-`case`
+*  `while`-`do`
+*  `for`-`in`-`do`
+*  `val`
 *  `def`
 *  `show`
 *  `fail`
 *  `assert`
 *  `failure`
-*  a comment
-*  an expression
-*  `do` and `do*`
-*  `if`-`then`-`else`
-*  `match`-`case`
-*  `while`-`do`
-*  `for`-`in`-`do`
+*  a comment statement
   
 Statements are organised in blocks. For two statements to belong to the same block, they must align
 on their left hand side, i.e. to their left must only be spaces, and the number of spaces must be the same for both. *Tabs are not recognised as spaces!!*

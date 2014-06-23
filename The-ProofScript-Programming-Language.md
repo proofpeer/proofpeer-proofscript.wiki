@@ -106,6 +106,8 @@ The above example features an `if`-statement which is one of the control flow co
 *  `do` and `do*`
 *  `if`-`then`-`else`
 *  `match`-`case`
+*  `while`-`do`
+*  `for`-`in`-`do`
 *  `context`
 
 The `context` control flow construct is described [[elsewhere|The ProofScript Proof Language]].

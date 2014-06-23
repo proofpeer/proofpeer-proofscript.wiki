@@ -99,7 +99,15 @@ You could for example use this style of declaration like that:
       init = v * 12
     show init
 
+Control Flow
+-------------
+The above example features an `if`-statement which is one of the control flow constructs available in ProofScript. Here is the complete list of control flow constructs:
 
+*  `do` and `do*`
+*  `if`-`then`-`else`
+*  `match`-`case`
+*  `context`
 
+The `context` control flow construct is described [[elsewhere|The ProofScript Proof Language]].
 
 

@@ -150,7 +150,7 @@ How many expression statements a block can contain depends on the scenario. Ther
 The top-level block of a theory is a 0-block. The kinds of the blocks that appear as part of statements like `if`-`then`-`else` depend on 
 
 *  the kind of the statement
-*  how many values that statement is supposed to produce:    
+*  how many values that statement is supposed to produce:       
    A.  a statement that appears in a 0-block, or in a 1-block but is not the last statement of the 1-block, is not allowed to produce any values, 
    B.  a statement that appears in a *-block is allowed to produce as many values as it wants,
    C.  a statement that appears in a 1-block and is the last statement of that block must produce exactly 1 

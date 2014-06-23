@@ -58,7 +58,10 @@ Naming Things
 
 So far we have only computed values, but of course it is also possible to bind those computed values to names. The simplest way to do this is via the `val` statement:
 
+    theory \examples\Naming extends \root
+    
     val square = x => x * x
     val square_of_7 = square 7
     show square_of_7
+
 

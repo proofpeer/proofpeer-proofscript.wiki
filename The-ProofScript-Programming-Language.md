@@ -112,6 +112,13 @@ The `context` control flow construct is described [[elsewhere|The ProofScript Pr
 
 ## Expressions, Statements & Blocks
 
-To understand
+To understand the syntax of the various control flow statements it is important to understand the interplay between expressions, statements and blocks in ProofScript. We have already introduced the following kinds of statements:
 
+*  `val`
+*  `show`
+*  `fail`
+*  `assert`
+*  `failure`
+
+Besides a few other statements we will introduce later, every control flow construct also forms a statement. 
 

@@ -97,28 +97,21 @@ You could for example use this style of declaration like that:
       init = v * 12
     show init
 
-# Control Flow
+# Expressions, Statements & Blocks
 
-The above example features an `if`-statement which is one of the control flow constructs available in ProofScript. Here is the complete list of control flow constructs:
-
-*  `do` and `do*`
-*  `if`-`then`-`else`
-*  `match`-`case`
-*  `while`-`do`
-*  `for`-`in`-`do`
-*  `context`
-
-The `context` control flow construct is described [[elsewhere|The ProofScript Proof Language]].
-
-## Expressions, Statements & Blocks
-
-To understand the syntax of the various control flow statements it is important to understand the interplay between expressions, statements and blocks in ProofScript. We have already introduced the following kinds of statements:
+The above example features an `if`-statement which is one of the control flow statements available in ProofScript. Here is the complete list of proof-unrelated kinds of statements:
 
 *  `val`
 *  `show`
 *  `fail`
 *  `assert`
 *  `failure`
-
-Besides a few other statements we will introduce later, every control flow construct also forms a statement. 
-
+*  `do` and `do*`
+*  `if`-`then`-`else`
+*  `match`-`case`
+*  `while`-`do`
+*  `for`-`in`-`do`
+*  `#`
+  
+Statements are organised in blocks. For two statements to belong to the same block, they must align
+on their left hand side, i.e. to their left must only be spaces, and the number of spaces must be the same for both.

@@ -1,7 +1,6 @@
 We will here consider ProofScript as a programming language, without describing the proof language and logic language aspects of ProofScript. These are described [[elsewhere|The Proofscript Proof Language]].
 
-Hello World
------------
+# Hello World
 
     theory \examples\HelloWorld
     extends \root
@@ -18,14 +17,14 @@ This will yield the output (together with additional output from the interpreter
 
 Each ProofScript program / theory belongs to a unique namespace, and this namespace is declared as part of the `theory` header. Also, each theory (except theory `\root`, which has no parent theories) extends one or more  parent theories. 
 
-Data Types
-----------
+# Data Types
+
 ProofScript has the following data types: *nil*, *booleans*, *integers*, *strings*, *vectors* and *functions*. It also has *contexts*, *terms* and *theorems*, but these are described [[elsewhere|The ProofScript Proof Language]].
 
 The theory [[\examples\DataTypes|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/DataTypes.thy]] provides an overview over what literals and operations are available for the various datatypes.
 
-`assert` and `failure`
-----------------------
+# `assert` and `failure`
+
 The sample theories make use of two special statements. The `assert` statement takes an expression and evaluates it. If it evaluates to true, execution continues as normal, if it evaluates to false, execution fails.
 
     # This is basically a noop
@@ -53,8 +52,7 @@ There is also a `fail` statement available to explicitly force execution to fail
       providing some information for why the fail happened
     fail "because I can"
 
-Names
------
+# Names
 
 So far we have only computed values, but of course it is also possible to bind those computed values to names. The simplest way to do this is via the `val` statement:
 
@@ -99,8 +97,8 @@ You could for example use this style of declaration like that:
       init = v * 12
     show init
 
-Control Flow
--------------
+# Control Flow
+
 The above example features an `if`-statement which is one of the control flow constructs available in ProofScript. Here is the complete list of control flow constructs:
 
 *  `do` and `do*`
@@ -112,8 +110,8 @@ The above example features an `if`-statement which is one of the control flow co
 
 The `context` control flow construct is described [[elsewhere|The ProofScript Proof Language]].
 
-Expressions, Statements & Blocks
-================================
+## Expressions, Statements & Blocks
+
 To understand
 
 

@@ -126,5 +126,11 @@ For example, the block
     x + 1
     x + 2
 
-consists of a comment statement, a `val` statement, and 3 expression statements.
+consists of a comment statement, a `val` statement, and 3 expression statements. How many expression statements a block can contain depends on the scenario. There are scenarios for each of the following 3 possibilities:
+
+*  0-block: such a block must not contain any expression statements 
+*  1-block: such a block must contain exactly one expression statement, which is then required to be the last statement of the block
+*  *-block: such a block can contain any number of expression statements in arbitrary positions
+
+The top-level block of a theory is a 0-block. 
 

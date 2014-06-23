@@ -43,3 +43,11 @@ If any failure occurs, `failure` will succeed and proceed execution as normal. I
 
     # This will fail execution
     failure 1 == 1
+
+There is also a `fail` statement available to explicitly force execution to fail.
+
+    # This will make execution fail
+    fail
+
+    # This will also make execution fail while also providing some information for while the fail happened
+    fail "because I can"

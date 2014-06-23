@@ -104,8 +104,8 @@ The above example features an `if`-statement which is one of the control flow st
 1.  an expression statement
 *  `do` and `do*`   
    nested blocks
-*  `if`-`then`-`else`   
-   conditional statement
+*  `if`-`then` and `if`-`then`-`else`   
+   conditional statements
 *  `match`-`case`   
    case distinction
 *  `while`-`do`   
@@ -138,11 +138,21 @@ For example, the block
     x + 1
     x + 2
 
-consists of a comment statement, a `val` statement, and 3 expression statements. How many expression statements a block can contain depends on the scenario. There are scenarios for each of the following 3 possibilities:
+consists of a comment statement, a `val` statement, and 3 expression statements. Note that an expression statement can span multiple lines, in this case the additional lines must all be indented relative to the first line of the expression. 
 
-*  0-block: such a block must not contain any expression statements 
-*  1-block: such a block must contain exactly one expression statement, which is then required to be the last statement of the block
-*  *-block: such a block can contain any number of expression statements in arbitrary positions
+How many expression statements a block can contain depends on the scenario. There are scenarios for each of the following 3 possibilities:
 
-The top-level block of a theory is a 0-block. 
+*  0-block: such a block must not contain any expression statements, and yields therefore no values 
+*  1-block: such a block must contain exactly one expression statement, which is then required to be the last statement of the block; a 1-block yields exactly 1 value
+*  *-block: such a block can contain any number of expression statements in arbitrary positions; a *-block
+  yields an arbitrary number of values
+
+The top-level block of a theory is a 0-block. The kinds of the blocks that appear as part of statements like `if`-`then`-`else` depend on 
+
+*  the kind of the statement
+*  how many values that statement is supposed to produce:    
+   A.  a statement that appears in a 0-block, or in a 1-block but is not the last statement of the 1-block, is not allowed to produce any values, 
+   B.  a statement that appears in a *-block is allowed to produce as many values as it wants,
+   C.  a statement that appears in a 1-block and is the last statement of that block must produce exactly 1 
+       value
 

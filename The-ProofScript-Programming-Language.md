@@ -114,4 +114,5 @@ The above example features an `if`-statement which is one of the control flow st
 *  `#`
   
 Statements are organised in blocks. For two statements to belong to the same block, they must align
-on their left hand side, i.e. to their left must only be spaces, and the number of spaces must be the same for both.
+on their left hand side, i.e. to their left must only be spaces, and the number of spaces must be the same for both. *Tabs are not recognised as spaces!!*
+

@@ -153,7 +153,7 @@ The top-level block of a theory is a 0-block. The kinds of the blocks that appea
 *  how many values that statement is supposed to produce:       
    *  _0_ : a statement that appears in a 0-block, or in a 1-block but is not the last statement of the 1-block, is not allowed to produce any values, 
    *  _1_ : a statement that appears in a 1-block and is the last statement of that block must produce exactly 1 
-       value
+       value; this is also the case if the statement is used as an expression
    *  _*_ : a statement that appears in a *-block is allowed to produce as many values as it wants,
 
 The various scenarios play out in a natural way which is illustrated in [[\examples\Blocks|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Blocks.thy]].

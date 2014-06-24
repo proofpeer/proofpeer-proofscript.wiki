@@ -137,6 +137,6 @@ Examples for all of these statements can be found in [[examples\Statements|https
 
 # Namespaces
 
-# Linear Scope
+# Indentation
 
 

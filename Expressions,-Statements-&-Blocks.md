@@ -35,9 +35,15 @@ Just as the kinds (0, 1, or *) of the statements which form block can be inferre
 
                      |0     |1     |*
 :--------------------|:----:|:----:|:----:
-`do`                 |      |      |
-`do*`                |      |      | 
-`if`-`then`-`else`   |      |      |
-                     |      |      | 
+`do`                 |0     |1     |*
+`do*`                |0     |*     |* 
+`if`                 |0     |1     |*
+`match`              |0     |1     |*
+`while`              |0     |*     |*
+`for`                |0     |*     |*
+`val`                |1     |      |
+`def`                |1     |      |
+`failure`            |*     |
+
 
 The various scenarios play out in a natural way which is illustrated in [[\examples\Blocks|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Blocks.thy]].

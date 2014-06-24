@@ -134,5 +134,9 @@ The above example features an `if`-statement which is one of the control flow st
 Examples for all of these statements can be found in [[examples\Statements|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Statements.thy]]
 
 # Patterns
-  
+
+# Namespaces
+
+# Purely Functional Structured Programming
+
 

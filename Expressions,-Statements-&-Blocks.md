@@ -48,4 +48,5 @@ Just as the kinds (0, 1, or *) of the statements which form block can be inferre
 `choose`             |1     |1     |1
 `theorem`            |1     |1     |1
 
-The various scenarios play out in a natural way which is illustrated in [[\examples\Blocks|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Blocks.thy]].
+This table might look complicated but follows naturally from the semantics of the various statements. People who learn ProofScript will usually indirectly learn this table through examples without ever being directly confronted with it. A few examples are provided in [[\examples\Blocks|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Blocks.thy]].
+

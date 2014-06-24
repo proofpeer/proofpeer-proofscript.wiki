@@ -5,6 +5,8 @@ Examples of expressions are `1 + 2`, `1 + 2 == 3`, `(x => x * x) 9`. An expressi
 A block is a (possibly empty) sequence of statements. Each two statements in that sequence must align
 on their left hand side, i.e. to their left must only be spaces, and the number of spaces must be the same for both. **Tabs are not recognised as spaces!**
 
+If a statement spans more than one line, than the additional lines of the statement must be indented relative to the first line of the statement. 
+
 For example, the block
 
     # This is a block
@@ -14,17 +16,17 @@ For example, the block
      + 1
     x + 2
 
-consists of a comment statement, a `val` statement, and 3 expression statements. Note that an expression statement can span multiple lines, in this case the additional lines of the expression must all be indented relative to the first line of the expression. 
+consists of a comment statement, a `val` statement, and 3 expression statements.
 
-The above block *yields* 3 values, `10`, `11`, and `12`. 
+The above block *yields* 3 values, `10`, `11`, and `12`. This is because the `#`-statement does not yield any value, the `val`-statement does not yield a value either, and each of the 3 expression statements yields the value their expression evaluates to. In general, the sequence of values a block yields is just the concatenation of the sequences of values its statements yield. In particular, the empty block yields no values, and a block which consists of only one statement yields exactly the same values as that statement. 
 
 How many values a block is allowed to yield / must yield depends on the scenario. There are scenarios for each of the following 3 possibilities:
 
 *  0-block: such a block must not yield any value 
-*  1-block: such a block must yield exactly 1 value, and this value must be produced by the last statement
+*  1-block: such a block must yield exactly 1 value, which the last statement must yield; in particular
 *  *-block: such a block can yield an arbitrary number of values
 
-The above block can therefore only be a *-block 
+The above block can therefore only be a *-block. This means you cannot use it at the top-level of a theory, because the top-level block must be a 0-block.
 
 The top-level block of a theory is a 0-block. The kinds of the blocks that appear as part of statements like `if`-`then`-`else` depend on 
 

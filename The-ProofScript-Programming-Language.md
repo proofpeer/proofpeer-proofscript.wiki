@@ -98,11 +98,11 @@ You could for example use this style of declaration like that:
       init = v * 12
     show init
 
-# Expressions, Statements & Blocks
+# Statements
 
 The above example features an `if`-statement which is one of the control flow statements available in ProofScript. Here is the complete list of proof-unrelated kinds of statements:
 
-1.  an expression statement
+1.  any expression can function as a statement
 *  `do` and `do*`   
    nested blocks
 *  `if`-`then` and `if`-`then`-`else`   
@@ -113,6 +113,8 @@ The above example features an `if`-statement which is one of the control flow st
    general looping
 *  `for`-`in`-`do`   
    iterating through a vector
+*  `return`   
+   returning from a function
 *  `val`      
    binding names to values
 *  rebinding names to values
@@ -126,6 +128,7 @@ The above example features an `if`-statement which is one of the control flow st
    asserting assertions
 *  `failure`   
    asserting failure
-*  a comment statement
+*  `#`   
+   commenting
   
 

@@ -104,9 +104,9 @@ The above example features an `if`-statement which is one of the control flow st
 
 1.  [[any expression can function as a statement|Expressions, Statements & Blocks]]
 *  `do` and `do*`   
-   [[nested blocks|Reference:do]]
+   [[nested blocks|Reference : do]]
 *  `if`-`then` and `if`-`then`-`else`   
-   [[conditional statements|Reference:if]]
+   [[conditional statements|Reference : if]]
 *  `match`-`case`   
    case distinction
 *  `while`-`do`   

@@ -1,15 +1,20 @@
-Statements are organised in blocks. For two statements to belong to the same block, they must align
-on their left hand side, i.e. to their left must only be spaces, and the number of spaces must be the same for both. *Tabs are not recognised as spaces!!*
+The two main elements of ProofScript programs are **blocks** and **expressions**. Expressions
+
+There are three main building blocks which make up a ProofScript 
+
+Block are sequences of statements. Each two statements in that sequence must align
+on their left hand side, i.e. to their left must only be spaces, and the number of spaces must be the same for both. *Tabs are not recognised as spaces!*
 
 For example, the block
 
     # This is a block
     val x = 10
     x
-    x + 1
+    x 
+     + 1
     x + 2
 
-consists of a comment statement, a `val` statement, and 3 expression statements. Note that an expression statement can span multiple lines, in this case the additional lines must all be indented relative to the first line of the expression. 
+consists of a comment statement, a `val` statement, and 3 expression statements. Note that an expression statement can span multiple lines, in this case the additional lines of the expression must all be indented relative to the first line of the expression. 
 
 How many expression statements a block can contain depends on the scenario. There are scenarios for each of the following 3 possibilities:
 

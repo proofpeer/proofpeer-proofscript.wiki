@@ -54,5 +54,4 @@ Just as the kinds (0, 1, or *) of the statements which form block can be inferre
 
 This table might look complicated but follows naturally from the semantics of the various statements. People who learn ProofScript will usually indirectly learn this table through examples without ever being directly confronted with it. 
 
-Certain types of statements can directly be used as expressions by surrounding them with brackets. 
-
+Certain types of statements can directly be used as expressions by surrounding them with brackets: these types are `do`, `do*`, `if`, `match`, `while`, `for` and `context`. A statement which is used as an expression is always a 1-statement.

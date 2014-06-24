@@ -29,13 +29,15 @@ How many values a block / a statement is allowed to yield / must yield depends o
 *  *-statement: such a statement can yield an arbitrary number of values
 *  *-block: such a block can yield an arbitrary number of values; every statement of the block is a *-statement
 
-The above block can therefore only be a *-block. This means you cannot use it at the top-level of a theory, because the top-level block must be a 0-block. The kinds of the blocks which appear as part of statements like `if`-`then`-`else` depend on 
+The above block can therefore only be a *-block. This means you cannot use it at the top-level of a theory, because the top-level block must be a 0-block. 
 
-*  what type of statement it is
-*  how many values that statement is supposed to yield:       
-   *  _0_ : a statement that appears in a 0-block, or in a 1-block but is not the last statement of the 1-block, is not allowed to produce any values 
-   *  _1_ : a statement that appears in a 1-block and is the last statement of that block must produce exactly 1 
-       value; this is also the case if the statement is used as an expression
-   *  _*_ : a statement that appears in a *-block is allowed to produce as many values as it wants
+Just as the kinds (0, 1, or *) of the statements which form block can be inferred from the kind of the block, the kinds of the nested blocks which appear within statements can be inferred from the type of the statement and the kind of the statement. The following table summarises this relationship for all statements which contain nested blocks. The table relates the type of the statement (row) with the kind of the statement (column) and infers the kind of the nested blocks of the statements:
+
+                     |0     |1     |*
+:--------------------|:----:|:----:|:----:
+`do`                 |      |      |
+`do*`                |      |      | 
+`if`-`then`-`else`   |      |      |
+                     |      |      | 
 
 The various scenarios play out in a natural way which is illustrated in [[\examples\Blocks|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Blocks.thy]].

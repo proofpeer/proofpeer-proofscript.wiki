@@ -37,7 +37,7 @@ The above block can therefore only be a *-block. This means you cannot use it at
 
 Just as the kinds (0, 1, or *) of the statements which form block can be inferred from the kind of the block, the kinds of the nested blocks which appear within statements can be inferred from the type of the statement and the kind of the statement. The following table summarises this relationship for all statements which contain nested blocks. The table relates the type of the statement (row) with the kind of the statement (column) and infers the kind of the nested blocks of the statements:
 
-                     |0     |1     |*
+type of statement    |0     |1     |*
 :--------------------|:----:|:----:|:----:
 `do`                 |0     |1     |*
 `do*`                |0     |*     |* 

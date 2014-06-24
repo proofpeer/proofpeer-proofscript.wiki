@@ -44,6 +44,8 @@ Just as the kinds (0, 1, or *) of the statements which form block can be inferre
 `val` (bind + rebind)|1     |      |1
 `def`                |1     |      |1
 `failure`            |*     |      |*
-
+`context`            |0     |0     |0
+`choose`             |1     |1     |1
+`theorem`            |1     |1     |1
 
 The various scenarios play out in a natural way which is illustrated in [[\examples\Blocks|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Blocks.thy]].

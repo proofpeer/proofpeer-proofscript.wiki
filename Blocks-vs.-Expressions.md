@@ -1,9 +1,9 @@
-The two main elements of ProofScript programs are **blocks** and **expressions**. Expressions
+The two main elements of ProofScript programs are *blocks* and *expressions*. 
 
-There are three main building blocks which make up a ProofScript 
+Examples of expressions are `1 + 2`, `1 + 2 == 3`, `(x => x * x) 9`. An expression evaluates to a *value*. 
 
-Block are sequences of statements. Each two statements in that sequence must align
-on their left hand side, i.e. to their left must only be spaces, and the number of spaces must be the same for both. *Tabs are not recognised as spaces!*
+A block is a (possibly empty) sequence of statements. Each two statements in that sequence must align
+on their left hand side, i.e. to their left must only be spaces, and the number of spaces must be the same for both. **Tabs are not recognised as spaces!**
 
 For example, the block
 
@@ -16,12 +16,15 @@ For example, the block
 
 consists of a comment statement, a `val` statement, and 3 expression statements. Note that an expression statement can span multiple lines, in this case the additional lines of the expression must all be indented relative to the first line of the expression. 
 
-How many expression statements a block can contain depends on the scenario. There are scenarios for each of the following 3 possibilities:
+The above block *yields* 3 values, `10`, `11`, and `12`. 
 
-*  0-block: such a block must not contain any expression statements, and yields therefore no values 
-*  1-block: such a block must contain exactly one expression statement, which is then required to be the last statement of the block; a 1-block yields exactly 1 value
-*  *-block: such a block can contain any number of expression statements in arbitrary positions; a *-block
-  yields an arbitrary number of values
+How many values a block is allowed to yield / must yield depends on the scenario. There are scenarios for each of the following 3 possibilities:
+
+*  0-block: such a block must not yield any value 
+*  1-block: such a block must yield exactly 1 value, and this value must be produced by the last statement
+*  *-block: such a block can yield an arbitrary number of values
+
+The above block can therefore only be a *-block 
 
 The top-level block of a theory is a 0-block. The kinds of the blocks that appear as part of statements like `if`-`then`-`else` depend on 
 

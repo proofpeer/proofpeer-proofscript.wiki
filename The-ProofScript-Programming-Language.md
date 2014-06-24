@@ -116,8 +116,8 @@ The above example features an `if`-statement which is one of the control flow st
 *  `return`   
    returning from a function
 *  `val`      
-   binding names to values
-*  rebinding names to values
+   [[binding names to values|Reference : val]]
+*  [[rebinding names to values|Linear Scope]]
 *  `def`   
    defining mutually recursive functions
 *  `show`   

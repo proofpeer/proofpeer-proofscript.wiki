@@ -1,3 +1,7 @@
+*For a better understanding of this page it might be useful to first look at some of the examples provided in
+[[\examples\Blocks|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Blocks.thy]].*
+
+
 The two main elements of ProofScript programs are *blocks* and *expressions*. 
 
 Examples of expressions are `1 + 2`, `1 + 2 == 3`, `(x => x * x) 7`. An expression evaluates to a *value*. 
@@ -48,5 +52,7 @@ Just as the kinds (0, 1, or *) of the statements which form block can be inferre
 `choose`             |1     |1     |1
 `theorem`            |1     |1     |1
 
-This table might look complicated but follows naturally from the semantics of the various statements. People who learn ProofScript will usually indirectly learn this table through examples without ever being directly confronted with it. A few examples are provided in [[\examples\Blocks|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Blocks.thy]].
+This table might look complicated but follows naturally from the semantics of the various statements. People who learn ProofScript will usually indirectly learn this table through examples without ever being directly confronted with it. 
+
+Certain types of statements can directly be used as expressions by surrounding them with brackets. 
 

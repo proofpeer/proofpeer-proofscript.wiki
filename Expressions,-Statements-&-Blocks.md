@@ -1,6 +1,6 @@
 The two main elements of ProofScript programs are *blocks* and *expressions*. 
 
-Examples of expressions are `1 + 2`, `1 + 2 == 3`, `(x => x * x) 9`. An expression evaluates to a *value*. 
+Examples of expressions are `1 + 2`, `1 + 2 == 3`, `(x => x * x) 7`. An expression evaluates to a *value*. 
 
 A block is a (possibly empty) sequence of statements. Each two statements in that sequence must align
 on their left hand side, i.e. to their left must only be spaces, and the number of spaces must be the same for both. **Tabs are not recognised as spaces!**

@@ -52,6 +52,8 @@ type of statement    |0     |1     |*
 `choose`             |1     |1     |1
 `theorem`            |1     |1     |1
 
-This table might look complicated but follows naturally from the semantics of the various statements. People who learn ProofScript will usually indirectly learn this table through examples without ever being directly confronted with it. 
+Note that where entries are left empty in the above table, the corresponding type/kind combination is not allowed. For example, a `val`-statement will never produce a value, and can therefore not be used as a 1-statement. 
+
+The above table might look complicated but follows naturally from the semantics of the various statements. People who learn ProofScript will usually indirectly learn it tables through examples without ever being directly confronted with it. 
 
 Certain types of statements can directly be used as expressions by surrounding them with brackets: these types are `do`, `do*`, `if`, `match`, `while`, `for` and `context`. A statement which is used as an expression is always a 1-statement.

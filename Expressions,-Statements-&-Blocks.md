@@ -20,18 +20,19 @@ consists of a comment statement, a `val` statement, and 3 expression statements.
 
 The above block *yields* 3 values, `10`, `11`, and `12`. This is because the `#`-statement does not yield any value, the `val`-statement does not yield a value either, and each of the 3 expression statements yields the value their expression evaluates to. In general, the sequence of values a block yields is just the concatenation of the sequences of values its statements yield. In particular, the empty block yields no values, and a block which consists of only one statement yields exactly the same values as that statement. 
 
-How many values a block is allowed to yield / must yield depends on the scenario. There are scenarios for each of the following 3 possibilities:
+How many values a block / a statement is allowed to yield / must yield depends on the scenario. There are scenarios for each of the following possibilities:
 
-*  0-block: such a block must not yield any value 
-*  1-block: such a block must yield exactly 1 value, which the last statement must yield; in particular
-*  *-block: such a block can yield an arbitrary number of values
+*  0-statement: such a statement must not yield any value
+*  0-block : such a block must not yield any value; every statement of the block is a 0-statement
+*  1-statement : such a statement must yield exactly one value
+*  1-block: such a block must yield exactly one value, which the last statement must yield; in particular, the statements of the block which come before that last statement are 0-statements, and the last statement is a 1-statement
+*  *-statement: such a statement can yield an arbitrary number of values
+*  *-block: such a block can yield an arbitrary number of values; every statement of the block is a *-statement
 
-The above block can therefore only be a *-block. This means you cannot use it at the top-level of a theory, because the top-level block must be a 0-block.
+The above block can therefore only be a *-block. This means you cannot use it at the top-level of a theory, because the top-level block must be a 0-block. The kinds of the blocks which appear as part of statements like `if`-`then`-`else` depend on 
 
-The top-level block of a theory is a 0-block. The kinds of the blocks that appear as part of statements like `if`-`then`-`else` depend on 
-
-*  the kind of the statement
-*  how many values that statement is supposed to produce:       
+*  what type of statement it is
+*  how many values that statement is supposed to yield:       
    *  _0_ : a statement that appears in a 0-block, or in a 1-block but is not the last statement of the 1-block, is not allowed to produce any values 
    *  _1_ : a statement that appears in a 1-block and is the last statement of that block must produce exactly 1 
        value; this is also the case if the statement is used as an expression

@@ -130,9 +130,9 @@ This is the complete list of proof-unrelated types of statements:
    [[iterating through a vector|for Statement]]
 *  `val`      
    [[binding names to values|val Statement]]
-*  [[rebinding names to values|Rebinding Names]]
 *  `def`   
    [[defining mutually recursive functions|def Statement]]
+*  [[rebinding names to values|Rebinding Names]]
 *  `return`   
    [[returning from a function|return Statement]]
 *  `show`   

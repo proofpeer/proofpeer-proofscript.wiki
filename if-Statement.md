@@ -15,3 +15,5 @@ you can just write
 
     if <expr> then
       <block>
+
+An `if` statement can be used as an expression whenever the extent of the expression is explicitly delimited, for example via surrounding brackets.

@@ -14,11 +14,11 @@ Here `<literal>` can be any constant literal. This pattern matches a value if th
 
 This pattern matches any value.
 
-## Identifier Pattern
+## Variable Pattern
 
     <identifier>
 
-This patterns matches any value and binds the value to the specified name. 
+This patterns matches any value and binds the value to the specified variable. 
 
 ## Vector Pattern
 

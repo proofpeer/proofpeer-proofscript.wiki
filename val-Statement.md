@@ -1,6 +1,6 @@
 Binding names is done via
     
-   val <pattern> = 
+    val <pattern> = 
       <block>
 
 Rebinding names is done via

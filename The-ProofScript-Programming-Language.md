@@ -111,7 +111,7 @@ The above example features an `if`-statement which is one of the control flow st
 
     assert wordOf 2 == "two" and wordOf 5 == "many" 
 
-In the above, `x` is matched (in that order) against `0`, `1`, `2` and `_`, all of which are *patterns*. The simplest patterns are constant literals, like `1`, `"hello"`, `true`, `nil` or `[1, 2, 3]`. The pattern `_` matches any value. A description of all types of patterns available in ProofScript is available [[on a separate page|]].
+In the above, `x` is matched (in that order) against `0`, `1`, `2` and `_`, all of which are *patterns*. The simplest patterns are constant literals, like `1`, `"hello"`, `true`, `nil` or `[1, 2, 3]`. The pattern `_` matches any value. A description of all types of patterns available in ProofScript is available [[on a separate page|]], and there [[are examples for all types of patterns|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Patterns.thy]].
 
 # Statements
 

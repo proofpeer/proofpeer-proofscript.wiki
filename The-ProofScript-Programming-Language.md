@@ -118,13 +118,13 @@ This is the complete list of proof-unrelated types of statements:
 
 1.  [[any expression can function as a statement|Expressions, Statements & Blocks]]
 *  `do` and `do*`   
-   [[nested blocks|do- and do*- Statements]]
+   [[nested blocks|do and do* Statements]]
 *  `if`-`then` and `if`-`then`-`else`   
-   [[conditional statements|if-Statement]]
+   [[conditional statements|if Statement]]
 *  `match`-`case`   
-   case distinction
+   [[case distinction|match Statement]]
 *  `while`-`do`   
-   general looping
+   [[general looping|while Statement]]
 *  `for`-`in`-`do`   
    iterating through a vector
 *  `return`   

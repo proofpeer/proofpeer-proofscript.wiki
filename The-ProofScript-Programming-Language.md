@@ -146,7 +146,7 @@ This is the complete list of proof-unrelated types of statements:
 *  `#`   
    commenting
 
-Examples for all of these statements can be found in [[examples\Statements|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Statements.thy]]
+Examples for all of these statements can be found in [[examples\Statements|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Statements.thy]].
 
 # Namespaces
 

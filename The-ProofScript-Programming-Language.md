@@ -98,9 +98,23 @@ You could for example use this style of declaration like that:
       init = v * 12
     show init
 
+# Patterns
+
+The above example features an `if`-statement which is one of the control flow statements available in ProofScript. Another such control flow statement is the `match`-statement:
+
+    val wordOf = x => 
+      match x
+        case 0 => "none"
+        case 1 => "one"
+        case 2 => "two"
+        case _ => "many"
+
+    assert wordOf 2 == "two" and wordOf 5 == "many" 
+
+
 # Statements
 
-The above example features an `if`-statement which is one of the control flow statements available in ProofScript. Here is the complete list of proof-unrelated kinds of statements:
+This is the complete list of proof-unrelated types of statements:
 
 1.  [[any expression can function as a statement|Expressions, Statements & Blocks]]
 *  `do` and `do*`   
@@ -132,8 +146,6 @@ The above example features an `if`-statement which is one of the control flow st
    commenting
 
 Examples for all of these statements can be found in [[examples\Statements|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Statements.thy]]
-
-# Patterns
 
 # Namespaces
 

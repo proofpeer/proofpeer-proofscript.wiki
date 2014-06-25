@@ -22,6 +22,19 @@ This patterns matches any value and binds the value to the specified name.
 
 ## Vector Pattern
 
+    [<pattern-1>, <pattern-2>, ..., <pattern-n>]
+
+This pattern matches a vector which consists of n elements and where `<pattern-i>` matches the i-th element
+of the vector. If n ≠ 1 then the above pattern is equivalent to the pattern
+
+    (<pattern-1>, <pattern-2>, ..., <pattern-n>)
+
+The pattern
+
+    (<pattern>)
+
+matches a value if `<pattern>` matches the value.
+
 ## Prepend and Append Pattern
 
 ## Conditional Pattern

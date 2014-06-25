@@ -128,13 +128,13 @@ This is the complete list of proof-unrelated types of statements:
    [[general looping|while Statement]]
 *  `for`-`in`-`do`   
    [[iterating through a vector|for Statement]]
-*  `return`   
-   [[returning from a function|return Statement]]
 *  `val`      
    [[binding names to values|val Statement]]
 *  [[rebinding names to values|Linear Scope]]
 *  `def`   
    [[defining mutually recursive functions|def Statement]]
+*  `return`   
+   [[returning from a function|return Statement]]
 *  `show`   
    displaying a value
 *  `fail`   

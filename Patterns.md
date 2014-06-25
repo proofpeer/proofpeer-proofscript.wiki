@@ -8,7 +8,17 @@ Here `<literal>` can be any constant literal. This pattern matches a value if th
 
 `0`, `12`, `nil`, `true`, `"hello"`, `("h", "e","l","l","o")` 
 
+## Wildcard Pattern
+
+    _
+
+This pattern matches any value.
+
 ## Identifier Pattern
+
+    <identifier>
+
+This patterns matches any value and binds the value to the specified name. 
 
 ## Vector Pattern
 

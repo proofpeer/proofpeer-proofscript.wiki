@@ -49,6 +49,10 @@ matches any vector or string such that `<pattern-2>` matches the last element of
 
 ## Conditional Pattern
 
+    <pattern> if <expr>
+
+matches a value if the value matches `<pattern>` and `<expr>` evaluates to `true` in the scope of the pattern match bindings.
+
 ## Term Pattern
 
 For information on terms and theorems see [[The ProofScript Proof Language]].

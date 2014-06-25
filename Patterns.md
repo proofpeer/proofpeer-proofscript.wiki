@@ -18,7 +18,7 @@ This pattern matches any value.
 
     <identifier>
 
-This patterns matches any value and binds the value to the specified variable. 
+This pattern matches any value and binds the value to the specified variable. 
 
 ## Vector Pattern
 
@@ -40,3 +40,7 @@ matches a value if `<pattern>` matches the value.
 ## Conditional Pattern
 
 ## Term Pattern
+
+For information on terms and theorems see [[The ProofScript Proof Language]].
+
+

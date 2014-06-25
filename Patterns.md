@@ -35,7 +35,17 @@ The pattern
 
 matches a value if `<pattern>` matches the value.
 
-## Prepend and Append Pattern
+## Prepend Pattern
+
+    <pattern-1> <+ <pattern-2>
+
+matches any vector or string such that `<pattern-1>` matches the first element of the vector / the first character of the string and such that `<pattern-2>` matches the rest of the vector / string.
+
+## Append Pattern
+
+    <pattern-1> +> <pattern-2>
+
+matches any vector or string such that `<pattern-2>` matches the last element of the vector / the last character of the string and such that `<pattern-1>` matches the rest of the vector / string.
 
 ## Conditional Pattern
 

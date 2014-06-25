@@ -59,5 +59,5 @@ For information on terms and theorems see [[The ProofScript Proof Language]].
 
     <term-literal>
 
-A term pattern is a term literal which functions as a pattern. Just as normal term literals, the literal can contain quotes. For term patterns, these quotes are interpreted as patterns. The locations where such quotes can occur are restricted such that the term pattern can be treated as a [[higher-order pattern|http://dx.doi.org/10.1109/LICS.1993.287599]]. [[Type inference for term patterns differs from type inference for term literals|Type Inference for ZFH]].  
+A term pattern is a term literal which functions as a pattern. Just as normal term literals, the literal can contain quotes. For term patterns, these quotes are interpreted as patterns. The locations where such quotes can occur are restricted such that the term pattern can be treated as a [[higher-order pattern|http://dx.doi.org/10.1109/LICS.1993.287599]]. Note that [[type inference for term patterns differs from type inference for term literals|Type Inference for ZFH]].  
 

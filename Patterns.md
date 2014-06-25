@@ -51,7 +51,7 @@ matches any vector or string such that `<pattern-2>` matches the last element of
 
     <pattern> if <expr>
 
-matches a value if the value matches `<pattern>` and `<expr>` evaluates to `true` in the scope of the pattern match bindings.
+matches a value if the value matches `<pattern>` and `<expr>` evaluates to `true` in the scope of the pattern match bindings. If `<pattern>` does not match or `<expr>` evaluates to `false`, the conditional pattern does not match.
 
 ## Term Pattern
 

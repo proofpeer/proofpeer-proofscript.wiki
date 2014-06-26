@@ -38,7 +38,7 @@ Cases 1 and 3 are illustrated in [[\examples\namespaces\U and \examples\namespac
 
 ## Aliases
 
-It is possible to introduce aliases for namespaces. For this we introduce the full syntax of the `theory` header:
+It is possible to introduce aliases for namespaces. This is the full syntax of the `theory` header:
 
     theory <namespace-reference>
        <alias-1> = <namespace-reference-1>

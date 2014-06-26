@@ -150,6 +150,9 @@ Examples of these statements can be found in [[examples\Statements|https://githu
 
 # Namespaces
 
+A theory B which extends another theory A can 
+
+
 # Indentation
 
 

@@ -17,6 +17,7 @@ An important feature of term literals is that they can contain *quotes*. Quotes 
 ## assume
 ## let
 ## choose
+## theorem
 ## context
 
 # Logic-related Built-in Functionality

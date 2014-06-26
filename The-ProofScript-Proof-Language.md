@@ -6,7 +6,7 @@ The additional data types are *terms*, *theorems* and *contexts*. These data typ
 
 Term literals are enclosed between apostrophes `'``'`. The internal syntax of term literals is currently fixed but will later be user-extendable. For examples of the syntax, see theory [[\root|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/root.thy]].
 
-An important feature of term literals is that they can contain *quotes*. Quotes are enclosed by `‹` and `›` and contain ProofScript expressions (or patterns, if the term literal denotes a [[term pattern|Patterns]]). These expressions must evaluate to either terms, or to strings, and are inserted at the place of the quote into the term literal. Note that while terms are always fully typed and scoped already, strings are not yet, and offer therefore sometimes a more flexible alternative. 
+An important feature of term literals is that they can contain *quotes*. Quotes are enclosed by `‹``›` and contain ProofScript expressions (or patterns, if the term literal denotes a [[term pattern|Patterns]]). These expressions must evaluate to either terms, or to strings, and are inserted at the place of the quote into the term literal. Note that while terms are always fully typed and scoped already, strings are not yet, and offer therefore sometimes a more flexible alternative. 
 
 # Theorems
 

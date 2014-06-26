@@ -53,7 +53,7 @@ It is possible to introduce aliases for namespaces. This is the full syntax of t
 
 This header introduces n namespace aliases. Note that for resolving `<namespace-reference-i>`, the previous i-1 aliases `<alias-1>`, ..., `<alias-(i-1)>` are used. For resolving the parent namespace references, all aliases are used, just as in the rest of the theory.
 
-This is illustrated in [[\examples\namespaces\W|https://github.com/proofpeer/proofpeer-proofscript/tree/master/scripts/examples/namespaces]].
+This is illustrated in [[\examples\W|https://github.com/proofpeer/proofpeer-proofscript/tree/master/scripts/examples/namespaces]].
 
 ## Logic
 

@@ -9,7 +9,7 @@ Examples of expressions are `1 + 2`, `1 + 2 == 3`, `(x => x * x) 7`. An expressi
 A block is a (possibly empty) sequence of statements. Each two statements in that sequence must align
 on their left hand side, i.e. to their left must only be spaces, and the number of spaces must be the same for both. **Tabs are not recognised as spaces!**
 
-If a statement spans more than one line, than the additional lines of the statement must be indented relative to the first line of the statement. 
+If a statement spans more than one line, than the remaining lines of the statement must be indented at least as much as the first line of the statement. If the statement is an expression statement, the remaining lines must be indented *more*.
 
 For example, the block
 

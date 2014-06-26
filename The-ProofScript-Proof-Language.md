@@ -23,9 +23,7 @@ The context active at the start of the execution of a function is the context in
 
 # Logic Statements
 
-The following lists all logic statements, theory [[examples\LogicStatements|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/LogicStatements.thy]] has examples. Each logic statement can yield a value, which can optionally be bound to a name via an
-    <optional-bind>
-which has the form `<name>:`. 
+The following lists all logic statements, theory [[examples\LogicStatements|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/LogicStatements.thy]] has examples. Each logic statement can yield a value, which can optionally be bound to a name via an `<optional-bind>` which has the form `<name>:`. 
 
 ## let
 

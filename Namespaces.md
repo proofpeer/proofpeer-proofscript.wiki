@@ -60,6 +60,8 @@ This is illustrated in [[\examples\W|https://github.com/proofpeer/proofpeer-proo
 The namespace mechanism not only covers names on the programming language level, but also logical names introduced as part of the proof language, for example names introduced via `let`. The namespace mechanism for logical names works identically to the namespace mechanism for program level names, as illustrated 
 [[here|https://github.com/proofpeer/proofpeer-proofscript/tree/master/scripts/examples/Lnamespaces]].
 
+There is one minor difference, though. In a logic term, one can refer explicitly to the namespace of the current theory, on the program level this is not possible as the current theory has not finished processing yet and the meaning of its names might still change.
+
 
 
 

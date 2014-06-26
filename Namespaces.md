@@ -38,5 +38,23 @@ Cases 1 and 3 are illustrated in [[\examples\namespaces\U and \examples\namespac
 
 ## Aliases
 
+It is possible to introduce aliases for namespaces. For this we introduce the full syntax of the `theory` header:
+
+    theory <namespace-reference>
+       <alias-1> = <namespace-reference-1>
+       <alias-2> = <namespace-reference-2>
+       ...
+       <alias-n> = <namespace-reference-n>
+    extends
+       <namespace-reference>
+       <namespace-reference>
+       ...
+       <namespace-reference>
+
+This header introduces n namespace aliases. Note that for resolving `<namespace-reference-i>`, the previous i-1 aliases `<alias-1>`, ..., `<alias-(i-1)>` are used. For resolving the parent namespace references, all aliases are used, just as in the rest of the theory.
+
+This is illustrated in [[\examples\namespaces\W|https://github.com/proofpeer/proofpeer-proofscript/tree/master/scripts/examples/namespaces]].
+
+
 
 

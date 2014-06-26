@@ -184,7 +184,7 @@ depending on the intended semantics.
 This indentation principle is useful mostly for two reasons:
 
 *  in a non-fixed-width font, words that have the same number of characters can be of different length,
-   therefore giving a misleading impression of indentation if not only spaces would count as indentation,
+   therefore giving a misleading impression of indentation if spaces are not the only characters counting as indentation,
 *  source code refactorings like replacing a name with a longer or shorter name are stable under the indentation    principle, but could change the semantics of the code because of changing indentation otherwise.
 
 

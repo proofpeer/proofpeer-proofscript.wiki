@@ -28,9 +28,30 @@ The following lists all logic statements, theory [[examples\LogicStatements|http
 ## let
 
     let <optional-bind> <atomic-expr> 
+
 ## assume
+
+    assume <optional-bind> <atomic-expr> 
+
 ## choose
+
+    choose <optional-bind> <atomic-expr> 
+      <block>
+
 ## theorem
+
+    theorem <optional-bind> <atomic-expr> 
+      <block>
+
 ## context
 
+    context <optional-bind> <optional-context>
+      <block>
+
+    (todo: code has to be modified to fit description here)
+
 # Logic-related Built-in Functionality
+
+*  `term <expr>`   
+   converts `<expr>` into a term, if possible (what does this mean for theorems?)
+

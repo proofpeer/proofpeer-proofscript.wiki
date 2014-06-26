@@ -164,13 +164,14 @@ A principle in ProofScript is that indentation can only be measured in the numbe
 
 `23` is indented more than `val` because the only characters in front of `val` and `23` are spaces, and there are more spaces in front of `val` than there are in front of `23`. On the other hand, `23` is not more indented than `x` or `do*`, because there are non-space characters in front of them. There is an exception to this rule:  `42` *is* more indented than `val`, because `42` is certainly more indented than `23` as it is in the same line, and `23` is indented more than `val`.
 
-The above code snippet is therefore invalid: if `23 + 42` and `17` were supposed to make up the nested block of the `do*` statement, then they should be indented relative to `do*`, but as we have just seen, they are not. On the other hand, if they were statements of their own, following the `val` statement, then they must have the same indentation as `val`, but that have not. 
+The above code snippet is therefore invalid: if `23 + 42` and `17` were supposed to make up the nested block of the `do*` statement, then they should be indented relative to `do*`, but as we have just seen, they are not. On the other hand, if they were statements of their own, following the `val` statement, then they must have the same indentation as `val`, but they have not. 
 
 To correct the code one would rewrite it either as
 
-        val x = do*
-          23 + 42
-          17
+        val x = 
+          do*
+            23 + 42
+            17
 
 or as
 

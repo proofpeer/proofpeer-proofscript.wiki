@@ -56,7 +56,7 @@ All of the functions below belong to the `\root` namespace.
 
 *  `term t`   
    converts `t` into a term, if possible (what does this mean for theorems t?)
-*  `transitive (eq-1, ..., eq-n)` 
+*  `transitive (eq-1, ..., eq-n)`    
    expects n theorems representing equalities and applies the transitivity rule to all of them in turn
 *  `reflexive t`
 *  `combine (eq-1, ..., eq-n)`

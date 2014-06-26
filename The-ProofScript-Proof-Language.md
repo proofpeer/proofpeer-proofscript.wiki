@@ -3,3 +3,5 @@ The ProofScript proof language builds on top of [[the ProofScript programming la
 The additional data types are *terms*, *theorems* and *contexts*. These data types correspond 1-1 to the respective concepts appearing in [[the logical kernel]] of ProofScript.
 
 Term literals are enclosed between apostrophes `'``'`. The internal syntax of term literals is currently fixed but will later be user-extendable. For examples of the syntax, see theory [[\root|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/root.thy]].
+
+An important feature of term literals is that they can contain *quotes*. Quotes are enclosed by `‹` and `›` and contain ProofScript expressions (or patterns, if the term literal denotes a [[term pattern|Patterns]]).

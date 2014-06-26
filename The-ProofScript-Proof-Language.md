@@ -1,1 +1,1 @@
-TBD
+The ProofScript proof language builds on top of [[the ProofScript programming language]] by adding

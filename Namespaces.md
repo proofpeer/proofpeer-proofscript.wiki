@@ -25,5 +25,18 @@ In the above scenario, theory E can still access `y` and `z` by qualifying them 
     val z = \D\z
     assert y == "C" and z == "A"
 
+A qualified name has the form `<namespace-reference>\<name>`. A namespace reference can be either absolute or relative. Absolute namespace references start with a `\`, relative namespace references don't. 
+Namespace reference are made up of components separated by `\`.
+
+Relative namespace references resolve to absolute namespace references:
+
+1.  in `theory <relative-namespace-reference>`, the relative namespace reference is converted into an absolute namespace reference by simply prepending `\`,
+*  if the first component of the relative namespace reference is an *alias* (see next section), then the absolute namespace reference is formed by appending the other components to the absolute namespace reference the alias refers to,
+*  otherwise the absolute namespace reference is formed by appending the relative namespace reference to the namespace of the directory the current theory belongs to. 
+
+Cases 1. and 3. are illustrated in [[\examples\namespaces\U and \examples\namespaces\V|https://github.com/proofpeer/proofpeer-proofscript/tree/master/scripts/examples/namespaces]].
+
+## Aliases
+
 
 

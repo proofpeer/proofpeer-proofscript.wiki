@@ -179,7 +179,7 @@ or as
         23 + 42
         17
 
-depending on the indented semantics.
+depending on the intended semantics.
 
 This indentation principle is useful mostly for two reasons:
 

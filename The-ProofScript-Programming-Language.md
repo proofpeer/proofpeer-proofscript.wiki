@@ -154,15 +154,43 @@ Examples of these statements can be found in [[examples\Statements|https://githu
 
 Whitespace is significant in ProofScript. Lines are separated by CR (codepoint 13), possibly followed by NL (codepoint 10), or by NL, possibly followed by CR. The only recognised space character is codepoint 32. In particular, tabs do not count as whitespace in ProofScript. That means ProofScript rejects theories which contain tab characters.
 
-ProofScript relies on indentation do mark the extent of [[blocks and statements|Expressions, Statements & Blocks]]. For example, all statements of a block must have the same indentation.
+ProofScript relies on indentation to mark the extent of [[blocks and statements|Expressions, Statements & Blocks]]. For example, all statements of a block must have the same indentation.
 
 A principle in ProofScript is that indentation can only be measured in the number of leading spaces in a line. That means that in
 
         val x = do*
-                  23
-                  42
+                  23 + 42
+                  17
 
-`23` is indented more than `val` because the only characters in front of `val` and `23` are spaces, and there are more spaces in front of `val` than there are in front of `23`.
+`23` is indented more than `val` because the only characters in front of `val` and `23` are spaces, and there are more spaces in front of `val` than there are in front of `23`. On the other hand, `23` is not more indented than `x` or `do*`, because there are non-space characters in front of them. There is an exception to this rule:  `42` *is* more indented than `val`, because `42` is certainly more indented than `23` as it is in the same line, and `23` is indented more than `val`.
+
+The above code snippet is therefore invalid: if `23 + 42` and `17` were supposed to make up the nested block of the `do*` statement, then they should be indented relative to `do*`, but as we have just seen, they are not. On the other hand, if they were statements of their own, following the `val` statement, then they must have the same indentation as `val`, but that have not. 
+
+To correct the code one would rewrite it either as
+
+        val x = do*
+          23 + 42
+          17
+
+or as
+
+        val x = do*
+        23 + 42
+        17
+
+depending on the indented semantics.
+
+This indentation principle is useful mostly for two reasons:
+
+*  in a non-fixed-width font, words that have the same number of characters can be of different length,
+   therefore giving a misleading impression of indentation if not only spaces would count as indentation,
+*  source code refactorings like replacing a name with a longer or shorter name are stable under the indentation    principle, but could change the semantics of the code because of changing indentation otherwise.
+
+
+
+
+
+
 
 
 

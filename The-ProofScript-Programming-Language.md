@@ -152,4 +152,10 @@ Examples of these statements can be found in [[examples\Statements|https://githu
 
 # Indentation
 
+Whitespace is significant in ProofScript. Lines are separated by CR (codepoint 13), possibly followed by NL (codepoint 10), or by NL, possibly followed by CR. The only recognised space character is codepoint 32. In particular, tabs do not count as whitespace in ProofScript. That means ProofScript rejects theories which contain tab characters.
+
+ProofScript relies on indentation do mark the extent of [[blocks and statements|Expressions, Statements & Blocks]]. All statements of a block must have the same indentation, and the first line of a statement must be indented more than the remaining lines of the same statement. 
+
+
+
 

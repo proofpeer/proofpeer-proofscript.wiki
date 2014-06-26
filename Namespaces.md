@@ -57,6 +57,8 @@ This is illustrated in [[\examples\W|https://github.com/proofpeer/proofpeer-proo
 
 ## Logic
 
+The namespace mechanism not only covers names on the programming language level, but also logical names introduced as part of the proof language, for example names introduce via `let`. The namespace mechanism for logical names works identically to the namespace mechanism for program level names. 
+
 
 
 

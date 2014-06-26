@@ -179,7 +179,13 @@ or as
         23 + 42
         17
 
-depending on the intended semantics.
+depending on the intended semantics. A third option is to turn the `do*`-statement into a `do*` expression by surrounding it with brackets:
+
+        val x = (do*
+          23 + 42
+          17)
+
+This works because for a `do*` *expression* there is no indentation constraint between the `do` keyword and its nested block (while for a `do*` statement the nested block has to be indented more than the `do` keyword).
 
 This indentation principle is useful mostly for two reasons:
 

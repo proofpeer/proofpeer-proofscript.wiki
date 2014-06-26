@@ -55,6 +55,10 @@ This header introduces n namespace aliases. Note that for resolving `<namespace-
 
 This is illustrated in [[\examples\namespaces\W|https://github.com/proofpeer/proofpeer-proofscript/tree/master/scripts/examples/namespaces]].
 
+## Logic
+
+
+
 
 
 

@@ -150,6 +150,8 @@ Examples of these statements can be found in [[examples\Statements|https://githu
 
 # Namespaces
 
+![](https://github.com/proofpeer/proofpeer-proofscript/blob/master/media/Namespaces-Extends.png?raw=true)
+
 A theory B which extends another theory A can 
 
 

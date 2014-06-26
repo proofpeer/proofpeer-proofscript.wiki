@@ -98,6 +98,8 @@ You could for example use this style of declaration like that:
       init = v * 12
     show init
 
+[[It is possible to refer to names declared in parent theories|Namespaces]].
+
 # Patterns
 
 The above example features an `if`-statement which is one of the control flow statements available in ProofScript. Another such control flow statement is the `match`-statement:
@@ -147,13 +149,6 @@ This is the complete list of proof-unrelated types of statements:
    commenting
 
 Examples of these statements can be found in [[examples\Statements|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Statements.thy]].
-
-# Namespaces
-
-![](https://github.com/proofpeer/proofpeer-proofscript/blob/master/media/Namespaces-Extends.png?raw=true)
-
-A theory B which extends another theory A can 
-
 
 # Indentation
 

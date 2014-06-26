@@ -50,8 +50,14 @@ The following lists all logic statements, theory [[examples\LogicStatements|http
 
     (todo: code has to be modified to fit description here)
 
-# Logic-related Built-in Functionality
+# Logic-related Functionality
 
-*  `term <expr>`   
-   converts `<expr>` into a term, if possible (what does this mean for theorems?)
+All of the functions below belong to the `\root` namespace.
 
+*  `term t`   
+   converts `t` into a term, if possible (what does this mean for theorems t?)
+*  `transitive (eq-1, ..., eq-n)` 
+   expects n theorems representing equalities and applies the transitivity rule to all of them in turn
+*  `reflexive t`
+*  `combine (eq-1, ..., eq-n)`
+*  ...

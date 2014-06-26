@@ -15,7 +15,7 @@ This scenario can be depicted like so:
 
 ![](https://github.com/proofpeer/proofpeer-proofscript/blob/master/media/Namespaces-Extends.png?raw=true)
 
-It is possible to access the names in parent theories without any namespace qualifier. If a theory has only a single parent theory, then all top-level names of the parent theory can be access without any qualifier. That is why in theory B, C and D it is possible to access the unqualified names `x`, `y` and `z`. Theory E on the other hand extends both theory C and theory D and can therefore not access `y` because it is not clear wether `y` is short for `\C\y` or for `\D\y`. Similarly unqualified access to `z` is not possible, because `z` could be short for either `\C\z` or `\A\z`.
+It is possible to access the names in parent theories without any namespace qualifier. If a theory has only a single parent theory, then all top-level names of the parent theory can be accessed without any qualifier. That is why in theory B, C and D it is possible to access the unqualified names `x`, `y` and `z`. Theory E on the other hand extends both theory C and theory D and can therefore not access `y` because it is not clear wether `y` is short for `\C\y` or for `\D\y`. Similarly unqualified access to `z` is not possible, because `z` could be short for either `\C\z` or `\A\z`.
 
 ## Qualified Names
 
@@ -34,7 +34,7 @@ Relative namespace references resolve to absolute namespace references:
 *  if the first component of the relative namespace reference is an *alias* (see next section), then the absolute namespace reference is formed by appending the other components to the absolute namespace reference the alias refers to,
 *  otherwise the absolute namespace reference is formed by appending the relative namespace reference to the namespace of the directory the current theory belongs to. 
 
-Cases 1. and 3. are illustrated in [[\examples\namespaces\U and \examples\namespaces\V|https://github.com/proofpeer/proofpeer-proofscript/tree/master/scripts/examples/namespaces]].
+Cases 1 and 3 are illustrated in [[\examples\namespaces\U and \examples\namespaces\V|https://github.com/proofpeer/proofpeer-proofscript/tree/master/scripts/examples/namespaces]].
 
 ## Aliases
 

@@ -17,7 +17,7 @@ Theorems are propositions which have been proven relative to a certain context. 
 # Contexts
 
 Every ProofScript statement is executed in a given context. The execution of the top-level theory block starts with a context created by merging the contexts associated with the parent theories. 
-Executing a statement can either leave the context unchanged or create a new context which is used as context when executing the next statement in the block. The context obtained from executing the last statement of the top-level block is the context that is then associated with the theory.
+Executing a statement can either leave the context unchanged or create a new context which is used as context when executing the next statement in the block. The context obtained from executing the last statement of the top-level block is the context that is then associated with the theory. *ProofScript ensures that all theories are conservative extensions of the `\root` theory.*
 
 The context active at the start of the execution of a function is the context in which the function has been defined (see also [[issue #17|https://github.com/proofpeer/proofpeer-proofscript/issues/17]]).
 

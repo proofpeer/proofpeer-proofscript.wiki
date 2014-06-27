@@ -61,7 +61,7 @@ Another syntatic construct that shows up below is `<atomic-expr>`. This denotes 
     context <optional-bind> <optional-context>
       <block>
 
-    (todo: code has to be modified to fit description here)
+(todo: code has to be modified to fit description here)
 
 # Logic-related Functionality
 

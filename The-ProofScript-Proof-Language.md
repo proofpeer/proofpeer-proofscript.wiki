@@ -86,7 +86,7 @@ No new context is created.
 
 # Logic-related Functionality
 
-All of the functions below belong to the `\root` namespace.
+All of the functions below belong to the `\root` namespace. Theory [[examples\Logic|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Logic.thy] contains examples of their usage.
 
 *  `term t`   
    converts `t` into a term in the current context, where `t` can be a string,

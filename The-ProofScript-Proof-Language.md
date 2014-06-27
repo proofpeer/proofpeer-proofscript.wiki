@@ -89,7 +89,8 @@ No new context is created.
 All of the functions below belong to the `\root` namespace.
 
 *  `term t`   
-   converts `t` into a term, if possible (what does this mean for theorems t?)
+   converts `t` into a term in the current context, where `t` can be a string,
+   a term, or a theorem. Note that the proposition of a theorem is lifted into the current context.
 *  `transitive (eq-1, ..., eq-n)`    
    expects n theorems representing equalities and applies the transitivity rule to all of them in turn
 *  `reflexive t`

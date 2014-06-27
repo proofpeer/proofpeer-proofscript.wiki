@@ -23,7 +23,7 @@ The context active at the start of the execution of a function is the context in
 
 # Logic Statements
 
-The following lists all logic statements, theory [[examples\LogicStatements|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/LogicStatements.thy]] has examples. Each logic statement can yield a value, which can optionally be bound to a name via an `<optional-bind>` which has the form `<name>:`. Logic statements can function as [[0-, 1- and *-statements|Expressions, Statements & Blocks]]. When used as 0- or *-statement, logic statements do not yield a value, otherwise they yield the value that would also be bound via the `<optional-bind>`. 
+The following lists all logic statements, theory [[examples\LogicStatements|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/LogicStatements.thy]] has examples. Each logic statement can yield a value, which can (except for `context`) optionally be bound to a name via an `<optional-bind>` which has the form `<name>:`. Logic statements can function as [[0-, 1- and *-statements|Expressions, Statements & Blocks]]. When used as 0- or *-statement, logic statements do not yield a value, otherwise they yield the value that would also be bound via the `<optional-bind>`. 
 
 Another syntatic construct that shows up below is `<atomic-expr>`. This denotes atomic expressions, like an expression surrounded by brackets, a literal, or a name. In the situations below, `<atomic-expr>` is always one of the following:
 
@@ -66,12 +66,23 @@ Another syntatic construct that shows up below is `<atomic-expr>`. This denotes 
     theorem <optional-bind> <atomic-expr> 
       <block>
 
+`<atomic-expr>` must evaluate to a term P of type `ℙ`. `<block>` is a [[1-block|Expressions, Statements & Blocks]] which must evaluate to a theorem with proposition P.
+
+No new context is created.
+
 ## context
 
-    context <optional-bind> <optional-context>
+    context
       <block>
 
-(todo: code has to be modified to fit description here)
+or
+  
+    context < <expr> >
+      <block>
+ 
+evaluates `<block>` as a [[0-block|Expressions, Statements & Blocks]]. Optionally the context obtained at the end of the block evaluation is yielded. If the optional argument `<expr>` is present, then `<expr>` must evaluate to a context which is then used as the initial context when evaluating `<block>`.
+
+No new context is created.
 
 # Logic-related Functionality
 

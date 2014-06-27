@@ -38,7 +38,7 @@ Another syntatic construct that shows up below is `<atomic-expr>`. This denotes 
 1.  `<atomic-expr>` evaluates to a preterm literal of the form `<name>` or `<name> : <type>`:    
     then a new context is created which contains a new constant `<name>`; note that `<name>` must be a fresh name. Optionally, the term representing the new constant is yielded.
 2.  `<atomic-expr>` evaluates to a preterm literal of the form `<name> = <term>` or `<name> : <type> = <term>`:    
-       
+    then a new context is created which contains a new constant `<name>`, where the name again must be fresh. Optionally, a theorem in the new context is yielded with the proposition `<name> = <term>`.
 
 ## assume
 

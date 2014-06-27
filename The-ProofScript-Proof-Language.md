@@ -53,9 +53,13 @@ Another syntatic construct that shows up below is `<atomic-expr>`. This denotes 
 
 `<atomic-expr>` must evaluate to a preterm literal of the shape `<name>` or `<name> : <type>` with a fresh `<name>`. `<block>` is a [[1-block|Expressions, Statements & Blocks]] which must evaluate to a theorem with a proposition of shape
 
-    ∀ x_1 x_2 ... x_n ∃ c. <prop>
+    ∀ x_1 x_2 ... x_n ∃ c. P
 
-`choose` creates then a new context which has a new constant `<name>` and optionally yields the theorem in this new context with proposition P where P results from `<prop>` by replacing every occurrence of `c` by `<name> x_1 ... x_n`. 
+`choose` creates then a new context which has a new constant `<name>` and optionally yields the theorem in this new context with proposition 
+
+    ∀ x_1 x_2 ... x_n. P'
+
+ where P' results from P by replacing every occurrence of `c` by `<name> x_1 ... x_n`. 
 
 ## theorem
 

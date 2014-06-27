@@ -102,6 +102,6 @@ All of the functions below belong to the `\root` namespace. Theory [[examples\Lo
 *  `combine (eq-1, ..., eq-n)`   
    expects n theorems `s_i = t_i` and returns the theorem
 
-       s_1 s_2 ... s_n = t1 t2 ... t_n
+           s_1 s_2 ... s_n = t1 t2 ... t_n
 
 *  ...

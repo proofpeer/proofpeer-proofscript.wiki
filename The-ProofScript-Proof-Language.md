@@ -98,5 +98,7 @@ All of the functions below belong to the `\root` namespace. Theory [[examples\Lo
 *  `transitive (eq-1, ..., eq-n)`    
    expects n theorems representing equalities and applies the transitivity rule to all of them in turn
 *  `reflexive t`
+   expects a term t and returns a theorem `t = t`
 *  `combine (eq-1, ..., eq-n)`
+   
 *  ...

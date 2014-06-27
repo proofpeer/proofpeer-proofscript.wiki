@@ -25,9 +25,18 @@ The context active at the start of the execution of a function is the context in
 
 The following lists all logic statements, theory [[examples\LogicStatements|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/LogicStatements.thy]] has examples. Each logic statement can yield a value, which can optionally be bound to a name via an `<optional-bind>` which has the form `<name>:`. Logic statements can function as [[0-, 1- and *-statements|Expressions, Statements & Blocks]]. When used as 0- or *-statement, logic statements do not yield a value, otherwise they yield the value that would also be bound via the `<optional-bind>`. 
 
+Another syntatic construct that shows up below is `<atomic-expr>`. This denotes atomic expressions, like an expression surrounded by brackets, a literal, or a name. In the situations below, `<atomic-expr>` is always one of the following:
+
+*  A *preterm literal*, this is a term literal which has not been checked yet against a context. This allows it to use names in a preterm literal which have not been introduced yet.
+*  An expression which evaluates to a term.
+*  An expression which evaluates to a string, which is then automatically converted into a preterm literal.  
+
 ## let
 
     let <optional-bind> <atomic-expr> 
+
+1.  `<atomic-expr>` evaluates to a preterm literal of the form `<name>` or `<name> : <type>`:
+    then    
 
 ## assume
 

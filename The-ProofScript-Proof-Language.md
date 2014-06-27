@@ -42,6 +42,10 @@ Another syntatic construct that shows up below is `<atomic-expr>`. This denotes 
 
     assume <optional-bind> <atomic-expr> 
 
+`<atomic-expr>` must evaluate to a term which has type `ℙ`; a new context is created and optionally a theorem in this context is yielded which has this term as proposition.
+
+`assume` cannot be used at the top-level of any theory except `\root`. 
+
 ## choose
 
     choose <optional-bind> <atomic-expr> 

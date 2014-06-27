@@ -51,6 +51,12 @@ Another syntatic construct that shows up below is `<atomic-expr>`. This denotes 
     choose <optional-bind> <atomic-expr> 
       <block>
 
+`<atomic-expr>` must evaluate to a term P which has type `ℙ` and which has the shape
+
+    ∀ x_1 x_2 ... x_n ∃ c. <prop>
+
+`<block>` is a [[1-block|Expressions, Statements & Blocks]] which must evaluate to a theorem with proposition P.
+
 ## theorem
 
     theorem <optional-bind> <atomic-expr> 

@@ -35,8 +35,10 @@ Another syntatic construct that shows up below is `<atomic-expr>`. This denotes 
 
     let <optional-bind> <atomic-expr> 
 
-1.  `<atomic-expr>` evaluates to a preterm literal of the form `<name>` or `<name> : <type>`:
-    then    
+1.  `<atomic-expr>` evaluates to a preterm literal of the form `<name>` or `<name> : <type>`:    
+    then a new context is created which contains a new constant `<name>`; note that `<name>` must be a fresh name. Optionally, the term representing the new constant is yielded.
+2.  `<atomic-expr>` evaluates to a preterm literal of the form `<name> = <term>` or `<name> : <type> = <term>`:    
+       
 
 ## assume
 

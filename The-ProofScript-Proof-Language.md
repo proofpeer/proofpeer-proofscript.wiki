@@ -119,3 +119,5 @@ All of the functions below belong to the `\root` namespace. Theory [[examples\Lo
    Returns the theorem `p = q`.
 *  `abstract t`   
    takes theorem t of shape `∀ x. u = v` and returns the theorem `(x ↦ u) = (x ↦ v)`.
+*  `instantiate (t, x-1, x-2, ..., x-n)`    
+   takes theorem t of shape `∀ y-1 y-2 ... y-n. ...` and instantiates the `y-i` with the terms `x-i`. It is possible for `x-i` to be `nil`, in which case the corresponding instantiation is skipped.   

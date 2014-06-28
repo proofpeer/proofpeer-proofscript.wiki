@@ -114,5 +114,5 @@ All of the functions below belong to the `\root` namespace. Theory [[examples\Lo
 *  `equivalence (u, v)`    
    takes theorem u of shape `p → q` and theorem v of shape `q → p`.    
    Returns the theorem `p = q`.
-*  `abstract t`
+*  `abstract t`   
    takes theorem t of shape `∀ x. u = v` and returns the theorem `(x ↦ u) = (x ↦ v)`.

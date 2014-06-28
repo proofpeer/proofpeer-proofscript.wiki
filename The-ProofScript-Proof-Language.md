@@ -103,5 +103,6 @@ All of the functions below belong to the `\root` namespace. Theory [[examples\Lo
    expects n theorems `s_i = t_i` and returns the theorem
 
            s_1 s_2 ... s_n = t1 t2 ... t_n
-
+*  `normalize t`   
+   expects a term t and returns a theorem `t = t'` where t' is the beta/eta normal form of t.
 *  ...

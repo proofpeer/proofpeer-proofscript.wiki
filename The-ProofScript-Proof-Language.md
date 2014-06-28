@@ -108,4 +108,7 @@ All of the functions below belong to the `\root` namespace. Theory [[examples\Lo
            s_1 s_2 ... s_n = t1 t2 ... t_n
 *  `normalize t`   
    expects a term t and returns a theorem `t = t'` where t' is the beta/eta normal form of t.
+* `modusponens (th-0, th-1, th-2, ..., th-n)`    
+   expects n+1 theorems `th-i` such that `th-0` is `p-0` and such that `th-i` for i > 0 is either of the shape 
+  `p-i = p-(i+1)` or `p-i → p-(i+1)`. Returns the theorem `p-n`.
 *  ...

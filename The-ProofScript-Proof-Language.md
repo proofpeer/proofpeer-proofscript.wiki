@@ -110,7 +110,7 @@ All of the functions below belong to the `\root` namespace. Theory [[examples\Lo
    expects a term t and returns a theorem `t = t'` where t' is the beta/eta normal form of t.
 *  `modusponens (th-0, th-1, th-2, ..., th-n)`    
    expects n+1 theorems `th-i` such that `th-0` is `p-0` and such that `th-i` for i > 0 is either of the shape 
-   `p-i = p-(i+1)` or `p-i → p-(i+1)`.    
-   Returns the theorem `p-n`.
+   `p-i = p-(i+1)` or `p-i → p-(i+1)`. Returns the theorem `p-n`.
 *  `equivalence (u, v)`    
-   takes theorem u of shape `p → q` and theorem v of shape `q → p` and returns the theorem `p = q`.
+   takes theorem u of shape `p → q` and theorem v of shape `q → p`.    
+   Returns the theorem `p = q`.

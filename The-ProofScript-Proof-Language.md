@@ -95,7 +95,7 @@ All of the functions below belong to the `\root` namespace. Theory [[examples\Lo
 *  `term t`   
    converts `t` into a term in the current context, where `t` can be a string,
    a term, or a theorem. Note that the proposition of a theorem is lifted into the current context.
-*  `fresh x`
+*  `fresh x`   
    takes a string x and returns a name which is similar to x (possibly the same) and which has not been used
    for a local constant in the current context yet.
 *  `string t`   

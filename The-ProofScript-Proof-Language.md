@@ -21,7 +21,7 @@ Theorems are propositions which have been proven relative to a certain context. 
 Every ProofScript statement is executed in a given context. The execution of the top-level theory block starts with a context created by merging the contexts associated with the parent theories. 
 Executing a statement can either leave the context unchanged or create a new context which is used as context when executing the next statement in the block. The context obtained from executing the last statement of the top-level block is the context that is then associated with the theory. *ProofScript ensures that all theories are conservative extensions of the `\root` theory.*
 
-The context active at the start of the execution of a function is the context in which the function has been defined (see also [[issue #17|https://github.com/proofpeer/proofpeer-proofscript/issues/17]]).
+The context active at the start of the execution of a function is the context which has been active at the site where the function was called.
 
 # Logic Statements
 
@@ -29,7 +29,7 @@ The following lists all logic statements, theory [[examples\LogicStatements|http
 
 Another syntatic construct that shows up below is `<atomic-expr>`. This denotes atomic expressions, like an expression surrounded by brackets, a literal, or a name. In the situations below, `<atomic-expr>` is always one of the following:
 
-*  A *preterm literal*, this is a term literal which has not been checked yet against a context. This allows it to use names in a preterm literal which have not been introduced yet.
+*  A *preterm literal*, this is a term literal which has not been checked yet against a context. This allows it to use names in a preterm literal which have not been introduced yet. 
 *  An expression which evaluates to a term.
 *  An expression which evaluates to a string, which is then automatically converted into a preterm literal.  
 
@@ -97,7 +97,7 @@ All of the functions below belong to the `\root` namespace. Theory [[examples\Lo
    a term, or a theorem. Note that the proposition of a theorem is lifted into the current context.
 *  `fresh x`   
    takes a string x and returns a name which is similar to x (possibly the same) and which has not been used
-   for a local constant in the current context yet.
+   for a local constant in the current context yet. There is a short form available for using fresh names in `let` and `choose`: the preterm literal argument to those functions is scanned for quotes of undefined variables. If such a quote `‹x›` is found, then x is automatically bound to `fresh "x"`. 
 *  `string t`   
    converts `t` into a string, where `t` can be a string,
    a term, or a theorem. Note that the proposition of a theorem is lifted into the current context.

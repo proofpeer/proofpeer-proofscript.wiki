@@ -55,7 +55,7 @@ matches a value if the value matches `<pattern>` and `<expr>` evaluates to `true
 
 ## Alias Pattern
 
-   <pattern> as <identifier>
+    <pattern> as <identifier>
 
 matches if the value matches `<pattern>`, and binds `<identifier>` to the value in this case.
 

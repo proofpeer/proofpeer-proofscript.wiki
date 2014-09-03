@@ -53,6 +53,12 @@ matches any vector such that `<pattern-2>` matches the last element of the vecto
 
 matches a value if the value matches `<pattern>` and `<expr>` evaluates to `true` in the scope of the pattern match bindings. If `<pattern>` does not match or `<expr>` evaluates to `false`, the conditional pattern does not match.
 
+## Alias Pattern
+
+   <pattern> as <identifier>
+
+matches if the value matches `<pattern>`, and binds `<identifier>` to the value in this case.
+
 ## Term Pattern
 
 For information on terms and theorems see [[The ProofScript Proof Language]].

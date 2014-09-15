@@ -122,7 +122,7 @@ All of the functions below belong to the `\root` namespace. Theory [[examples\Lo
 *  `instantiate (t, x-1, x-2, ..., x-n)`    
    takes theorem t of shape `∀ y-1 y-2 ... y-n. ...` and instantiates the `y-i` with the terms `x-i`. It is possible for `x-i` to be `nil`, in which case the corresponding instantiation is skipped.
 * `destcomb t`  
-  takes a term t and either returns `u` and `v` such that the structure of `t` is Comb(`u`, `v`), 
-  where Comb denotes higher-order application of terms, or nil if `t` does not have this structure. 
-  Note that destcomb operates on the actual structure of the term and may therefore return different   
+  takes a term t and either returns u and v such that the structure of t is Comb(u, v), 
+  where Comb denotes higher-order application of terms, or `nil` if t does not have this structure. 
+  Note that `destcomb` operates on the actual structure of the term and may therefore return different   
   results for equal terms.

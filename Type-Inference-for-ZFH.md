@@ -213,4 +213,4 @@ where ‹P› denotes a free variable, ? denotes undecided applications, and all
 
 where ! denotes higher-order application.
 
-TypeInferPat works for patterns A, B and C and is the algorithm currently used for pattern type inference. Although it seems likely that in the final step U'(F(p)) can be well-typed if p can, this has not been proven, and is also not assumed in the actual implementation: in case G applied to U'(F(p)) fails, the pattern will simply be declared ill-typed.
+TypeInferPat works for patterns A, B and C and is the algorithm currently used for pattern type inference. ~~Although it seems likely that in the final step U'(F(p)) can be well-typed if p can, this has not been proven, and is also not assumed in the actual implementation: in case G applied to U'(F(p)) fails, the pattern will simply be declared ill-typed.~~ (see issue #30 for a counterexample).

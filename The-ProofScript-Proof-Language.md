@@ -97,7 +97,7 @@ All of the functions below belong to the `\root` namespace. Theory [[examples\Lo
    a term, or a theorem. Note that the proposition of a theorem is lifted into the current context.
 *  `fresh x`   
    takes a string x and returns a name which is similar to x (possibly the same) and which has not been used
-   for a local constant in the current context yet. There is a short form available for using fresh names in `let` and `choose`: the preterm literal argument to those functions is scanned for quotes of undefined variables. If such a quote `‹x›` is found, then x is automatically bound to `fresh "x"`. 
+   for a local constant in the current context yet. ~~There is a short form available for using fresh names in `let` and `choose`: the preterm literal argument to those functions is scanned for quotes of undefined variables. If such a quote `‹x›` is found, then x is automatically bound to `fresh "x"`.~~ 
 *  `string t`   
    converts `t` into a string, where `t` can be a string,
    a term, or a theorem. Note that the proposition of a theorem is lifted into the current context.

@@ -126,3 +126,10 @@ All of the functions below belong to the `\root` namespace. Theory [[examples\Lo
   where Comb denotes higher-order application of terms, or `nil` if t does not have this structure. 
   Note that `destcomb` operates on the actual structure of the term and may therefore return different   
   results for equal terms.
+* `destabs t`
+  If t is not an abstraction then `destabs t` returns `nil`. Otherwise it returns a triple (ctx, x, body),
+  where ctx is a context derived from the current context by adding the new constant x, and body
+  is the body of the lambda abstraction with x replacing the abstracted over variable.
+  Note that `destabs` operates on the actual structure of the term and may therefore return different   
+  results for equal terms.
+  

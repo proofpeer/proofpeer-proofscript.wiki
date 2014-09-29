@@ -4,8 +4,8 @@ Setup
 -----
 Assuming you have [[SBT (Scala Build Tool)|http://www.scala-sbt.org/]] installed, you can compile the interpreter as follows:
 
-    git clone https://github.com/proofpeer/proofpeer-scala.git
-    cd proofpeer-scala
+    git clone https://github.com/proofpeer/proofpeer-general.git
+    cd proofpeer-general
     sbt publish-local
     cd ..
 

@@ -133,5 +133,5 @@ All of the functions below belong to the `\root` namespace. Theory [[examples\Lo
   Note that `destabs` operates on the actual structure of the term and may therefore return different   
   results for equal terms.
 * `lift thm` and `lift (thm, preserve_structure)`  
-  Takes a theorem and lifts it into the current context. Usually there is no need to call this function manually, as it gets called whenever the value of a theorem is used. `lift thm` is equivalent to `lift (thm, false)`, where `preserve_structure` is `true` if the lifting should be as faithful to the context hierarchy as possible. 
+  Takes a theorem and lifts it into the current context. Usually there is no need to call this function manually, as it gets called whenever the value of a theorem is used. `lift thm` is equivalent to `lift (thm, false)`; `preserve_structure` is `true` if the lifting should be as faithful to the context hierarchy as possible. 
   

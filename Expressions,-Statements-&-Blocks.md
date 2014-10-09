@@ -9,7 +9,7 @@ Examples of expressions are `1 + 2`, `1 + 2 == 3`, `(x => x * x) 7`. An expressi
 A block is a (possibly empty) sequence of statements. Each two statements in that sequence must align
 on their left hand side, i.e. to their left must only be spaces, and the number of spaces must be the same for both. **Tabs are not recognised as spaces!**
 
-If a statement spans more than one line, than the remaining lines of the statement must be indented at least as much as the first line of the statement. If the statement is an expression statement, the remaining lines must be indented *more*.
+If a statement spans more than one line, then the remaining lines of the statement must be indented at least as much as the first line of the statement. If the statement is an expression statement, the remaining lines must be indented *more*.
 
 For example, the block
 
@@ -54,6 +54,6 @@ type of statement    |0     |1     |*
 
 Note that where entries are left empty in the above table, the corresponding type/kind combination is not allowed. For example, a `val`-statement will never produce a value, and can therefore not be used as a 1-statement. 
 
-The above table might look complicated but follows naturally from the semantics of the various statements. People who learn ProofScript will usually indirectly learn it tables through examples without ever being directly confronted with it. 
+The above table might look complicated but follows naturally from the semantics of the various statements. People who learn ProofScript will usually indirectly learn this through examples without ever being directly confronted with it. 
 
 Certain types of statements can directly be used as expressions whenever their extent is explicitly delimited, for example by surrounding brackets. These types are `do`, `do*`, `if`, `match`, `while`, `for` and `context`. A statement which is used as an expression is always a 1-statement. By utilising either `do` or `do*`, any block can be turned into an expression.

@@ -130,8 +130,7 @@ All of the functions below belong to the `\root` namespace. Theory [[examples\Lo
   If t is not an abstraction then `destabs t` returns `nil`. Otherwise it returns a triple (ctx, x, body),
   where ctx is a context derived from the current context by adding the new constant x, and body
   is the body of the lambda abstraction with x replacing the abstracted over variable.
-  Note that `destabs` operates on the actual structure of the term and may therefore return different   
-  results for equal terms.
+  Note that `destabs` operates on the actual structure of the term and may therefore return different results for equal terms.
 * `lift thm` and `lift (thm, preserve_structure)`  
   Takes a theorem and lifts it into the current context. Usually there is no need to call this function manually, as it gets called whenever the value of a theorem is used. `lift thm` is equivalent to `lift (thm, false)`; `preserve_structure` is `true` if the lifting should be as faithful to the context hierarchy as possible. 
   

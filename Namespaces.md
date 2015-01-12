@@ -30,11 +30,10 @@ Namespace reference are made up of components separated by `\`.
 
 Relative namespace references resolve to absolute namespace references:
 
-1.  in `theory <relative-namespace-reference>`, the relative namespace reference is converted into an absolute namespace reference by simply prepending `\`,
-*  if the first component of the relative namespace reference is an *alias* (see next section), then the absolute namespace reference is formed by appending the other components to the absolute namespace reference the alias refers to,
-*  otherwise the absolute namespace reference is formed by appending the relative namespace reference to the namespace of the directory the current theory belongs to. 
+1.  if the first component of the relative namespace reference is an *alias* (see next section), then the absolute namespace reference is formed by appending the other components to the absolute namespace reference the alias refers to,
+*  otherwise the absolute namespace reference is formed by appending the relative namespace reference to the parent namespace of the current theory. 
 
-Cases 1 and 3 are illustrated in [[\examples\namespaces\U and \examples\namespaces\V|https://github.com/proofpeer/proofpeer-proofscript/tree/master/scripts/examples/namespaces]].
+The second case is illustrated in [[\examples\namespaces\uv\U and \examples\namespaces\uv\V|https://github.com/proofpeer/proofpeer-proofscript/tree/master/scripts/examples/namespaces/uv]].
 
 ## Aliases
 

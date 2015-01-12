@@ -25,11 +25,11 @@ To run the interpreter, go to the `proofpeer-proofscript` directory and execute
 
     sbt "run scripts"
 
-This tells the interpreter to search through the `proofpeer-proofscript/scripts` directory and treat all .thy files it finds there or in one of its subdirectories as a ProofScript theory. Note that there is no relation enforced between the name or location of a theory file and its content.
+This tells the interpreter to search through the `proofpeer-proofscript/scripts` directory and treat all .thy files it finds there or in one of its subdirectories as a ProofScript theory. Note that `scripts` is treated as a base directory; this means that the namespace declared by a theory file depends on the location of the theory file within its base directory.
 
-You can give multiple directories / files as arguments to the interpreter, for example:
+You can give multiple base directories as arguments to the interpreter, for example:
 
-    sbt "run scripts /Users/stevenobua/test.thy"
+    sbt "run scripts /Users/kwisatzhaderach/tests"
 
 The one thing you have to ensure is that `scripts/root.thy` is always among the theory files you are executing. 
 

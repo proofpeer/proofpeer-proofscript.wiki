@@ -57,7 +57,7 @@ There is also a `fail` statement available to explicitly force execution to fail
 
 So far we have only computed values, but of course it is also possible to bind those computed values to names. The simplest way to do this is via the `val` statement:
 
-    theory \examples\Naming extends \root
+    theory Naming extends \root
     
     val square = x => x * x
     val square_of_7 = square 7
@@ -149,11 +149,11 @@ This is the complete list of proof-unrelated types of statements:
 *  `#`   
    commenting
 
-Examples of these statements can be found in [[examples\Statements|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Statements.thy]].
+Examples of these statements can be found in [[\examples\Statements|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Statements.thy]].
 
 # Indentation
 
-Whitespace is significant in ProofScript. Lines are separated by CR (codepoint 13), possibly followed by NL (codepoint 10), or by NL, possibly followed by CR. The only recognised space character is codepoint 32. In particular, tabs do not count as whitespace in ProofScript. That means ProofScript rejects theories which contain tab characters.
+Whitespace is significant in ProofScript. Lines are separated by CR (code point 13), possibly followed by NL (code point 10), or by NL, possibly followed by CR. The only recognised space character is code point 32. In particular, tabs do not count as whitespace in ProofScript. That means ProofScript rejects theories which contain tab characters.
 
 ProofScript relies on indentation to mark the extent of [[blocks and statements|Expressions, Statements & Blocks]]. For example, all statements of a block must have the same indentation.
 

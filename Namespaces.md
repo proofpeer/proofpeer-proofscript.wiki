@@ -26,7 +26,7 @@ In the above scenario, theory E can still access `y` and `z` by qualifying them 
     assert y == "C" and z == "A"
 
 A qualified name has the form `<namespace-reference>\<name>`. A namespace reference can be either absolute or relative. Absolute namespace references start with a `\`, relative namespace references don't. 
-Namespace reference are made up of components separated by `\`.
+Namespace references are made up of components separated by `\`.
 
 Relative namespace references resolve to absolute namespace references:
 
@@ -39,7 +39,7 @@ The second case is illustrated in [[\examples\namespaces\uv\U and \examples\name
 
 It is possible to introduce aliases for namespaces. This is the full syntax of the `theory` header:
 
-    theory <namespace-reference>
+    theory <theoryname>
        <alias-1> = <namespace-reference-1>
        <alias-2> = <namespace-reference-2>
        ...
@@ -50,9 +50,9 @@ It is possible to introduce aliases for namespaces. This is the full syntax of t
        ...
        <namespace-reference>
 
-This header introduces n namespace aliases. Note that for resolving `<namespace-reference-i>`, the previous i-1 aliases `<alias-1>`, ..., `<alias-(i-1)>` are used. For resolving the parent namespace references, all aliases are used, just as in the rest of the theory.
+This header introduces n namespace aliases. Note that for resolving `<namespace-reference-i>`, the previous i-1 aliases `<alias-1>`, ..., `<alias-(i-1)>` are used. For resolving the parent namespace references after `extends`, all aliases are used, just as in the rest of the theory.
 
-This is illustrated in [[\examples\W|https://github.com/proofpeer/proofpeer-proofscript/tree/master/scripts/examples/namespaces]].
+This is illustrated in [[\examples\namespaces\W|https://github.com/proofpeer/proofpeer-proofscript/tree/master/scripts/examples/namespaces/W.thy]].
 
 ## Logic
 

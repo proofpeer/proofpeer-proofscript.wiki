@@ -39,7 +39,7 @@ or to execute all theories in the bootstrap namespace:
 
     sbt "run scripts ! \bootstrap"
 
-The interpreter uses incremental compilation and does not normally display output for theories which have just been loaded instead of actually just executed. The exception is when you specify explicit namespaces as in the above, then the output for all such theories is displayed even if they have been loaded instead of executed.
+The interpreter uses incremental compilation and does not normally display output for theories which have been loaded instead of actually executed. The exception is when you specify explicit namespaces as in the above, then the output for all such theories is displayed even if they have been loaded instead of executed.
 
 Editing Scripts
 ---------------

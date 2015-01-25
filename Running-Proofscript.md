@@ -25,15 +25,21 @@ To run the interpreter, go to the `proofpeer-proofscript` directory and execute
 
     sbt "run scripts"
 
-This tells the interpreter to search through the `proofpeer-proofscript/scripts` directory and treat all .thy files it finds there or in one of its subdirectories as a ProofScript theory. Note that `scripts` is treated as a base directory; this means that the namespace declared by a theory file depends on the location of the theory file within its base directory.
+This tells the interpreter to search through the `proofpeer-proofscript/scripts` directory and treat all .thy files it finds there or in one of its subdirectories as a ProofScript theory. Note that `scripts` is treated as a base directory; the namespace of a theory depends on the location of the theory file within its base directory.
 
 You can give multiple base directories as arguments to the interpreter, for example:
 
     sbt "run scripts /Users/kwisatzhaderach/tests"
 
-The one thing you have to ensure is that `scripts/root.thy` is always among the theory files you are executing. 
+The above commands will execute all theories found in the specified base directories. To execute only certain theories, specify first all base directories, then an exclamation mark, and then all namespaces which should be considered when executing, for example, to only execute the root theory:
 
-The order of execution of all theory files is given by a topological sorting based on theory dependencies. If the execution of a theory fails, none of the dependent theories are executed.
+    sbt "run scripts ! \root"
+
+or to execute all theories in the bootstrap namespace:
+
+    sbt "run scripts ! \bootstrap"
+
+The interpreter uses incremental compilation and does not normally display output for theories which have just been loaded instead of actually just executed. The exception is when you specify explicit namespaces as in the above, then the output for all such theories is displayed even if they have been loaded instead of executed.
 
 Editing Scripts
 ---------------

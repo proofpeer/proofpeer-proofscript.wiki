@@ -7,7 +7,6 @@ We will here consider ProofScript as a programming language, without describing 
 
     show "Hello World!"
 
-THIS SECTION NEEDS TO BE ADAPTED TO THE NEW THEORY HEADER SYNTAX!!!!!
 You can run this program in the [[ProofScript batch mode interpreter|Running ProofScript]] by changing to the directory into which you cloned the `proofpeer-proofscript` repository, and issueing
 
     sbt "run scripts/root.thy scripts/examples/HelloWorld.thy"

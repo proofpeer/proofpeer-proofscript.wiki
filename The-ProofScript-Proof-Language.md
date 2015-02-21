@@ -86,6 +86,8 @@ No new context is created.
 
 Either the `theorem` keyword or the `<optional-bind>` can be left out; you cannot leave both out but you can then use a simple `:` instead which must be the first character in the line.
 
+It is possible to just write `.` instead of `by []`.
+
 ## context
 
     context

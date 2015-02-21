@@ -65,12 +65,19 @@ Another syntatic construct that shows up below is `<atomic-expr>`. This denotes 
 
 ## theorem
 
-    theorem <optional-bind> <atomic-expr> 
+    [theorem] <optional-bind> [<atomic-expr>] 
       <block>
+
+No new context is created.
 
 `<atomic-expr>` must evaluate to a term P of type `ℙ`. `<block>` is a [[1-block|Expressions, Statements & Blocks]] which must evaluate to a theorem with proposition P.
 
-No new context is created.
+If `<atomic-expr>` is not specified or if it evaluates to `nil`, `false` or `true`, then `<block>` still must evaluate to a theorem. 
+
+Either the `theorem` keyword or the `<optional-bind>` can be left out; you cannot leave both out but you can then use a simple `:` instead, i.e.:
+
+    : [<atomic-expr>] 
+      <block>
 
 ## context
 

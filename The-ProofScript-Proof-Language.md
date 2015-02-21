@@ -74,10 +74,17 @@ No new context is created.
 
 If `<atomic-expr>` is not specified or if it evaluates to `nil`, `false` or `true`, then `<block>` still must evaluate to a theorem. 
 
-Either the `theorem` keyword or the `<optional-bind>` can be left out; you cannot leave both out but you can then use a simple `:` instead, i.e.:
+Either the `theorem` keyword or the `<optional-bind>` can be left out; you cannot leave both out but you can then use a simple `:` instead which must be the first character in the line.
 
-    : [<atomic-expr>] 
-      <block>
+## theorem ... by
+
+    [theorem] <optional-bind> <atomic-expr> by <theorems> 
+
+No new context is created.
+
+`<atomic-expr>` must evaluate to a term P of type `ℙ`. `<theorems>` must evaluate to a tuple of theorems, or a single theorem, or to nil (which means the same as an empty tuple of theorems here). ProofScript proves then the proposition P with the possible help of the given theorems and possibly other theorems available in the current context.
+
+Either the `theorem` keyword or the `<optional-bind>` can be left out; you cannot leave both out but you can then use a simple `:` instead which must be the first character in the line.
 
 ## context
 

@@ -74,6 +74,8 @@ No new context is created.
 
 If `<atomic-expr>` is not specified or if it evaluates to `nil`, `false` or `true`, then `<block>` still must evaluate to a theorem. 
 
+If `<atomic-expr>` evaluates to a theorem, then `<block>` must be empty. 
+
 Either the `theorem` keyword or the `<optional-bind>` can be left out; you cannot leave both out but you can then use a simple `:` instead which must be the first character in the line.
 
 ## theorem ... by

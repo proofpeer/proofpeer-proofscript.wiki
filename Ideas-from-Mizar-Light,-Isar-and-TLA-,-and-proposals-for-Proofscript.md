@@ -1,6 +1,6 @@
 # Structured Proof
 
-Isabelle, Mizar, Mizar Light and [Lamport's TLA+](http://research.microsoft.com/en-us/um/people/lamport/pubs/proof.pdf) all support hierachically structured proofs. The structures come in different types, each of which offers its own semantics for how subproofs are integrated into the theorem to be proven, or how the theorem to be proven is modified for use by subsequent steps.
+Isabelle, Mizar, Mizar Light and [Lamport's TLA+](http://research.microsoft.com/en-us/um/people/lamport/pubs/proof.pdf) all support hierarchically structured proofs. The structures come in different types, each of which offers its own semantics for how subproofs are integrated into the theorem to be proven, or how the theorem to be proven is modified for use by subsequent steps.
 
 We consider several types of context/structure-type from TLA+ and Mizar Light:
 

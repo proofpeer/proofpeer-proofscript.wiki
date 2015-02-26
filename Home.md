@@ -19,3 +19,4 @@ Advanced Topics
 * [[The Logical Kernel]]
 * [[Type Inference for ZFH]]
 * [[Preliminary Thoughts about Hiproofs and Proofscript|Hiproofs and Proofscript]]
+* [[Ideas from Mizar Light, Isar and TLA+, and proposals for Proofscript]]

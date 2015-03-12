@@ -1,6 +1,6 @@
 The ProofScript proof language builds on top of [[the ProofScript programming language]] by adding logic related data types, statement types, and built-in functionality.
 
-The additional data types are *terms*, *theorems* and *contexts*. These data types correspond 1-1 to the respective concepts appearing in [[the logical kernel]] of ProofScript.
+The additional data types are *terms*, *types*, *theorems* and *contexts*. These data types correspond 1-1 to the respective concepts appearing in [[the logical kernel]] of ProofScript.
 
 # Terms
 
@@ -11,6 +11,11 @@ An important feature of term literals is that they can contain *quotes*. Quotes 
 Term literals are always parsed relative to the current context (this might be more problematic than it sounds, see [[issue #17|https://github.com/proofpeer/proofpeer-proofscript/issues/17]]).
 
 Equality between terms is modulo alpha/beta/eta-reduction.
+
+# Types
+
+Type literals are written between a leading apostrophe followed by a colon `':` and a final apostrophe `'`, for example `':`. Just as terms, type literals can contain quotes, and they can be used as patterns. Types were introduced as datatype in [[issue #49|https://github.com/proofpeer/proofpeer-proofscript/issues/49]]. Examples for using them can be found in theory 
+[[\bootstrap\issues\issue49|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/bootstrap/issues/issue49.thy]].
 
 # Theorems
 

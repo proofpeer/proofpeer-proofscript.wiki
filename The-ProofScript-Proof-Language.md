@@ -15,7 +15,7 @@ Equality between terms is modulo alpha/beta/eta-reduction.
 # Types
 
 Type literals are written between a leading apostrophe followed by a colon `':` and a final apostrophe `'`, for example `': 𝒰 → ℙ'`. Just as terms, type literals can contain quotes, and they can be used as patterns. Types were introduced as datatype in [[issue #49|https://github.com/proofpeer/proofpeer-proofscript/issues/49]]. Examples for using them can be found in theory 
-[[\bootstrap\issues\issue49|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/bootstrap/issues/issue49.thy]].
+[[\issues\issue49|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/issues/issue49.thy]].
 
 # Theorems
 

@@ -76,6 +76,7 @@ matches if the type of the value matches the description given by `<TypeDescr>`,
     Type
     Theorem
     Context
+    Function
 
 or a combination of primitive types, for example `Term | Theorem`. Instead of `X | Nil` the abbreviation `X?` can be used.
 

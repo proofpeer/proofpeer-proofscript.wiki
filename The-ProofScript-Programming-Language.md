@@ -124,6 +124,7 @@ You can convert values of some data types into values of another data type. The 
 where `<TypeDescr>` (see [[Type Pattern|Patterns]]) denotes the type that `<expr>` will be converted to (if possible, otherwise execution fails). Obviously a value of type X can always be converted to a value of type X, apart from this trivial case the following conversions are possible:
 
 *  `Integer` to `String`, `Type` to `String`, `Term` to `String`, `Theorem` to `String`
+*  `String` to `Integer`
 *  `String` to `Type`, `Term` to `Type`
 *  `String` to `Term`, `Theorem` to `Term` 
 *  `Set` to `Vector`, `Map` to `Vector`

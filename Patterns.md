@@ -59,6 +59,26 @@ matches a value if the value matches `<pattern>` and `<expr>` evaluates to `true
 
 matches if the value matches `<pattern>`, and binds `<identifier>` to the value in this case.
 
+## Type Pattern
+
+    <pattern> : <TypeDescr>
+
+matches if the type of the value matches the description given by <TypeDescr>, and furthermore <pattern> matches the value. Here <TypeDescr> can be a primitive type, i.e. either
+
+    Nil
+    Boolean
+    Integer
+    String
+    Tuple
+    Map
+    Set
+    Term
+    Type
+    Theorem
+    Context
+
+or a combination of primitive types, for example `Term | Theorem`. Instead of `X | Nil` the abbreviation `X?` can be used.
+
 ## Term Pattern
 
 For information on terms and theorems see [[The ProofScript Proof Language]].

@@ -63,7 +63,7 @@ matches if the value matches `<pattern>`, and binds `<identifier>` to the value 
 
     <pattern> : <TypeDescr>
 
-matches if the type of the value matches the description given by <TypeDescr>, and furthermore <pattern> matches the value. Here <TypeDescr> can be a primitive type, i.e. either
+matches if the type of the value matches the description given by <TypeDescr>, and furthermore <pattern> matches the value. Here `<TypeDescr>` can be a primitive type, i.e. either
 
     Nil
     Boolean

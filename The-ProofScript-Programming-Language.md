@@ -115,6 +115,20 @@ The above example features an `if`-statement which is one of the control flow st
 
 In the above, `x` is matched (in that order) against `0`, `1`, `2` and `_`, all of which are *patterns*. The simplest patterns are constant literals, like `1`, `"hello"`, `true`, `nil` or `[1, 2, 3]`. The pattern `_` matches any value. A description of all types of patterns available in ProofScript is available [[on a separate page|Patterns]], and [[there are examples|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Patterns.thy]].
 
+# Type Casts
+
+You can convert values of some data types into values of another data type. The syntax for such type casts is
+
+    <expr> : <TypeDescr>
+
+where `<TypeDescr>` (see [[Type Pattern|Patterns]]) denotes the type that `<expr>` will be converted to (if possible, otherwise execution fails). Obviously a value of type X can always be converted to a value of type X, apart from this trivial case the following conversions are possible:
+
+*  `Integer` to `String`, `Type` to `String`, `Term` to `String`, `Theorem` to `String`
+*  `String` to `Term`, `String` to `Type`, `Theorem` to `Term`, `Term` to `Type`
+*  `Set` to `Vector`, `Set` to `Map`, `Vector` to `Set`, `Vector` to `Map`, `Map` to `Vector`, `Map` to `Set`.
+
+Note that in patterns or function return types NO SUCH CONVERSION TAKES PLACE. 
+
 # Statements
 
 This is the complete list of proof-unrelated types of statements:

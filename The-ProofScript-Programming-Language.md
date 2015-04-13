@@ -165,6 +165,8 @@ This is the complete list of proof-unrelated types of statements:
    asserting failure
 *  `#`   
    commenting
+*  `timeit`
+   measuring and displaying execution time
 
 Examples of these statements can be found in [[\examples\Statements|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/Statements.thy]].
 

@@ -51,7 +51,7 @@ type of statement    |0     |1     |*
 `context`            |0     |0     |0
 `choose`             |1     |1     |1
 `theorem`            |1     |1     |1
-`timeit`             |*     |1     |*
+`timeit`             |*     |*     |*
 
 Note that where entries are left empty in the above table, the corresponding type/kind combination is not allowed. For example, a `val`-statement will never produce a value, and can therefore not be used as a 1-statement. 
 

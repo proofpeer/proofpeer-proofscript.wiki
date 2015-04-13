@@ -57,4 +57,4 @@ Note that where entries are left empty in the above table, the corresponding typ
 
 The above table might look complicated but follows naturally from the semantics of the various statements. People who learn ProofScript will usually indirectly learn this through examples without ever being directly confronted with it. 
 
-Certain types of statements can directly be used as expressions whenever their extent is explicitly delimited, for example by surrounding brackets. These types are `do`, `do*`, `if`, `match`, `while`, `for` and `context`. A statement which is used as an expression is always a 1-statement. By utilising either `do` or `do*`, any block can be turned into an expression.
+Certain types of statements can directly be used as expressions whenever their extent is explicitly delimited, for example by surrounding brackets. These types are `do`, `do*`, `if`, `match`, `while`, `for`, `context` and `timeit`. A statement which is used as an expression is always a 1-statement. By utilising either `do` or `do*`, any block can be turned into an expression.

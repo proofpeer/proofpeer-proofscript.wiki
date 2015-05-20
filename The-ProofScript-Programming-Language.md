@@ -19,9 +19,11 @@ Each ProofScript program / theory belongs to a unique namespace, and this namesp
 
 # Data Types
 
-ProofScript has the following data types: `Nil`, `Boolean`, `Integer`, `String`, `Tuple`, `Set`, `Map` and `Function`. It also has `Contexts`, `Term`, `Type` and `Theorem`, but these are described [[elsewhere|The ProofScript Proof Language]].
+ProofScript has the following built-in data types: `Nil`, `Boolean`, `Integer`, `String`, `Tuple`, `Set`, `Map` and `Function`. It also has `Contexts`, `Term`, `Type` and `Theorem`, but these are described [[elsewhere|The ProofScript Proof Language]].
 
 The theory [[\examples\DataTypes|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/DataTypes.thy]] provides an overview over what literals and operations are available for the various datatypes.
+
+It is possible to create custom data types, see [[\examples\CustomDatatypes|https://github.com/proofpeer/proofpeer-proofscript/blob/master/scripts/examples/CustomDatatypes.thy]].
 
 # `assert` and `failure`
 
@@ -212,7 +214,6 @@ This indentation principle is useful mostly for two reasons:
 *  in a non-fixed-width font, words that have the same number of characters can be of different length,
    therefore giving a misleading impression of indentation if spaces are not the only characters counting as indentation,
 *  source code refactorings like replacing a name with a longer or shorter name are stable under the indentation    principle, but could change the semantics of the code because of changing indentation otherwise.
-
 
 
 

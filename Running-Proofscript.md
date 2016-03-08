@@ -14,6 +14,16 @@ Assuming you have [[SBT (Scala Build Tool)|http://www.scala-sbt.org/]] installed
     sbt publish-local
     cd ..
 
+    git clone https://github.com/proofpeer/proofpeer-versionary.git
+    cd proofpeer-versionary
+    sbt publish-local
+    cd ..
+
+    git clone https://github.com/proofpeer/proofpeer-metis.git
+    cd proofpeer-metis
+    sbt publish-local
+    cd ..
+
     git clone https://github.com/proofpeer/proofpeer-proofscript.git
     cd proofpeer-proofscript
     sbt compile
@@ -23,7 +33,7 @@ Executing Scripts
 
 To run the interpreter, go to the `proofpeer-proofscript` directory and execute
 
-    sbt "run scripts"
+    sbt "proofscriptJVM/run scripts"
 
 This tells the interpreter to search through the `proofpeer-proofscript/scripts` directory and treat all .thy files it finds there or in one of its subdirectories as a ProofScript theory. Note that `scripts` is treated as a base directory; the namespace of a theory depends on the location of the theory file within its base directory.
 
@@ -39,15 +49,10 @@ or to execute all theories in the bootstrap namespace:
 
     sbt "run scripts ! \bootstrap"
 
-The interpreter uses incremental compilation and does not normally display output for theories which have been loaded instead of actually executed. The exception is when you specify explicit namespaces as in the above, then the output for all such theories is displayed even if they have been loaded instead of executed.
+The interpreter uses incremental execution and does not normally display output for theories which have been loaded instead of actually executed. The exception is when you specify explicit namespaces as in the above, then the output for all such theories is displayed even if they have been loaded instead of executed.
 
 Editing Scripts
 ---------------
-There is no good editing solution yet for editing proof scripts, here is a workaround until something becomes available: 
-
-*  do `git clone https://github.com/proofpeer/proofpeer-scripteditor.git` to get the editor component of ProofPeer
-*  open the page `proofpeer-scripteditor\experimental\index.html` in your browser
-*  copy the content you want to edit into the editor component of the page, after you are done paste the content back into your text editor
-
+There is no good editing solution yet for editing proof scripts. ProofScript files are UTF-8 text files, so use any editor of your choice which can edit that. 
 
 

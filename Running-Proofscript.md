@@ -39,15 +39,15 @@ This tells the interpreter to search through the `proofpeer-proofscript/scripts`
 
 You can give multiple base directories as arguments to the interpreter, for example:
 
-    sbt "run scripts /Users/kwisatzhaderach/tests"
+    sbt "proofscriptJVM/run scripts /Users/kwisatzhaderach/tests"
 
 The above commands will execute all theories found in the specified base directories. To execute only certain theories, specify first all base directories, then an exclamation mark, and then all namespaces which should be considered when executing, for example, to only execute the root theory:
 
-    sbt "run scripts ! \root"
+    sbt "proofscriptJVM/run scripts ! \root"
 
 or to execute all theories in the bootstrap namespace:
 
-    sbt "run scripts ! \bootstrap"
+    sbt "proofscriptJVM/run scripts ! \bootstrap"
 
 The interpreter uses incremental execution and does not normally display output for theories which have been loaded instead of actually executed. The exception is when you specify explicit namespaces as in the above, then the output for all such theories is displayed even if they have been loaded instead of executed.
 

@@ -75,13 +75,15 @@ Another syntatic construct that shows up below is `<atomic-expr>`. This denotes 
 
 No new context is created.
 
-`<atomic-expr>` must evaluate to a term P of type `ℙ`. `<block>` is a [[1-block|Expressions, Statements & Blocks]] which must evaluate to a theorem with proposition P.
+`<atomic-expr>` must evaluate to a term P of type `ℙ`, or to `nil` or to `nil!`. `<block>` is a [[1-block|Expressions, Statements & Blocks]] which must evaluate to a theorem with proposition P.
 
-If `<atomic-expr>` is not specified or if it evaluates to `nil`, `false` or `true`, then `<block>` still must evaluate to a theorem. 
+If `<atomic-expr>` is not specified or if it evaluates to `nil` or `nil!`, then `<block>` still must evaluate to a theorem. 
 
 If `<atomic-expr>` evaluates to a theorem, then `<block>` must be empty. 
 
 Either the `theorem` keyword or the `<optional-bind>` can be left out; you cannot leave both out but you can then use a simple `:` instead which must be the first character in the line.
+
+If `<atomic-expr>` evaluates to a term, then both canonical and structure preserving lifting are tried out to match the statement of the lifted theorem to the term. If `<atomic-expr>` is not given or evaluates to `nil`, then only canonical lifting is performed, if it evaluates to `nil!`, then only structure preserving lifting is performed. 
 
 ## theorem ... by
 
@@ -89,7 +91,7 @@ Either the `theorem` keyword or the `<optional-bind>` can be left out; you canno
 
 No new context is created.
 
-`<atomic-expr>` must evaluate to a term P of type `ℙ`. `<theorems>` must evaluate to a tuple of theorems, or a single theorem, or to nil (which means the same as an empty tuple of theorems here). ProofScript proves then the proposition P with the possible help of the given theorems and possibly other theorems available in the current context.
+`<atomic-expr>` must evaluate to a term P of type `ℙ`. `<theorems>` must evaluate to a tuple of theorems, or a single theorem, nil (which means the same as an empty tuple of theorems here), or to a function f. ProofScript then either tries to prove the proposition P with the help of the given theorems and possibly other theorems available in the current context, or applies the function f to the proposition, expecting f to prove it.
 
 Either the `theorem` keyword or the `<optional-bind>` can be left out; you cannot leave both out but you can then use a simple `:` instead which must be the first character in the line.
 

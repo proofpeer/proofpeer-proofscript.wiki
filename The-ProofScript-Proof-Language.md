@@ -109,7 +109,36 @@ evaluates `<block>` as a [[0-block|Expressions, Statements & Blocks]]. Optionall
 
 No new context is created.
 
-Unlike the other logic statements, context can directly be used as an expression.
+`context` can directly be used as an expression.
+
+## incontext
+
+    incontext
+      <block>
+
+or
+  
+    incontext < <expr> >
+      <block>
+ 
+evaluates `<block>` as either a [[0-block|Expressions, Statements & Blocks]] or a [[1-block|Expressions, Statements & Blocks]], depending on whether a result is needed.  If the optional argument `<expr>` is present, then `<expr>` must evaluate to a context which is then used as the initial context when evaluating `<block>`. 
+
+Like `context`, `incontext` can directly be used as an expression.
+
+## inliteralcontext
+
+    inliteralcontext
+      <block>
+
+or
+  
+    inliteralcontext < <expr> >
+      <block>
+ 
+The block evaluation strategy is identical to that of, for example, an `if`-statement. The difference is that 
+the *literal context* during the evaluation of the block will be adjusted. If there is no argument, then the literal context while executing the block will be equal to and evolve with the current context. If there is an argument, then it must evaluate to a context, which will then be fixed to be the literal context during the entire block execution.
+
+Like `if`, `incontext` can directly be used as an expression.
 
 # Logic-related Functionality
 
@@ -156,4 +185,6 @@ All of the functions below belong to the `\root` namespace. Theory [[examples\Lo
   Note that `destabs` operates on the actual structure of the term and may therefore return different results for equal terms.
 * `lift thm` and `lift (thm, preserve_structure)`  
   Takes a theorem and lifts it into the current context. Usually there is no need to call this function manually, as it gets called whenever the value of a theorem is used. `lift thm` is equivalent to `lift (thm, false)`; `preserve_structure` is `true` if the lifting should be as faithful to the context hierarchy as possible. 
+* `literalcontext`
+  Returns the current literal context.
   

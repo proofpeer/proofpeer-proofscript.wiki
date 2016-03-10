@@ -123,6 +123,8 @@ or
  
 evaluates `<block>` as either a [[0-block|Expressions, Statements & Blocks]] or a [[1-block|Expressions, Statements & Blocks]], depending on whether a result is needed.  If the optional argument `<expr>` is present, then `<expr>` must evaluate to a context which is then used as the initial context when evaluating `<block>`. 
 
+No new context is created.
+
 Like `context`, `incontext` can directly be used as an expression.
 
 ## inliteralcontext

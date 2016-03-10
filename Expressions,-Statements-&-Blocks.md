@@ -7,7 +7,7 @@ The two main elements of ProofScript programs are *blocks* and *expressions*.
 Examples of expressions are `1 + 2`, `1 + 2 == 3`, `(x => x * x) 7`. An expression evaluates to a *value*. 
 
 A block is a (possibly empty) sequence of statements. Each two statements in that sequence must align
-on their left hand side, i.e. to their left must only be spaces, and the number of spaces must be the same for both. **Tabs are always recognised as 2 spaces!**
+on their left hand side, i.e. to their left must only be spaces, and the number of spaces must be the same for both. **Tabs are not recognised as spaces!**
 
 If a statement spans more than one line, then the remaining lines of the statement must be indented at least as much as the first line of the statement. If the statement is an expression statement, the remaining lines must be indented *more*.
 
@@ -49,6 +49,8 @@ type of statement    |0     |1     |*
 `def`                |1     |      |1
 `failure`            |*     |      |*
 `context`            |0     |0     |0
+`incontext`          |0     |1     |0
+`inliteralcontext`   |0     |1     |* 
 `choose`             |1     |1     |1
 `theorem`            |1     |1     |1
 `timeit`             |*     |*     |*

@@ -6,7 +6,7 @@ Examples for all types of patterns can be found in the theory [[\examples\Patter
 
 Here `<literal>` can be any constant literal. This pattern matches a value if the value is equal to the value of the constant literal. Examples of constant literals are:
 
-`0`, `12`, `nil`, `true`, `"hello"`, `("h", "e","l","l","o")` 
+`0`, `12`, `nil`, `nil!`, `true`, `"hello"`, `("h", "e","l","l","o")` 
 
 ## Wildcard Pattern
 

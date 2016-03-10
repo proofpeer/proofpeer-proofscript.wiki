@@ -49,7 +49,7 @@ type of statement    |0     |1     |*
 `def`                |1     |      |1
 `failure`            |*     |      |*
 `context`            |0     |0     |0
-`incontext`          |0     |1     |0
+`incontext`          |0     |1     |1
 `inliteralcontext`   |0     |1     |* 
 `choose`             |1     |1     |1
 `theorem`            |1     |1     |1

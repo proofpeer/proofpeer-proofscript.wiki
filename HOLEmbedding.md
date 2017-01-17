@@ -1,4 +1,4 @@
-HOL Light embedding
+* HOL Light embedding
 
 A straightforward embedding of HOL Light in ProofScript has us translate HOL Light
 terms, types and theorems to ProofScript terms and theorems in such a way that we can
